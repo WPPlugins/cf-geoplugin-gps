@@ -8,7 +8,7 @@
  * Plugin Name:       GPS for CF Geo Plugin
  * Plugin URI:        http://cfgeoplugin.com/
  * Description:       WordPress GPS module for the CF Geo Plugin.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Author:            INFINITUM FORM
  * Author URI:        https://infinitumform.com/
  * License:           GPL-2.0+
@@ -70,19 +70,28 @@ if ( defined( 'WP_CF_GEO_DEBUG' ) ){
 	}
 }
 
-// Main plugin file
-if ( ! defined( 'CFGP_FILE' ) )			define( 'CFGP_FILE', dirname(__DIR__) . '/cf-geoplugin/cf-geoplugin.php' );
-// Current plugin version ( if change, clear also session cache )
 $cfgp_version = NULL;
-if(function_exists('get_file_data') && $plugin_data = get_file_data( CFGP_FILE, array('Version' => 'Version'), false ))
-	$cfgp_version = $plugin_data['Version'];
-else if(preg_match('/\*[\s\t]+?version:[\s\t]+?([0-9.]+)/i',file_get_contents( CFGP_FILE ), $v))
-	$cfgp_version = $v[1];
+if(file_exists(dirname(__DIR__) . '/cf-geoplugin/cf-geoplugin.php'))
+{
+	// Main plugin file
+	if ( ! defined( 'CFGP_FILE' ) )			define( 'CFGP_FILE', dirname(__DIR__) . '/cf-geoplugin/cf-geoplugin.php' );
+	// Main Plugin root
+	if ( ! defined( 'CFGP_ROOT' ) )			define( 'CFGP_ROOT', rtrim(plugin_dir_path(CFGP_FILE), '/') );
+	// Current plugin version ( if change, clear also session cache )
+	if(function_exists('get_file_data') && $plugin_data = get_file_data( CFGP_FILE, array('Version' => 'Version'), false ))
+		$cfgp_version = $plugin_data['Version'];
+	else if(preg_match('/\*[\s\t]+?version:[\s\t]+?([0-9.]+)/i',file_get_contents( CFGP_FILE ), $v))
+		$cfgp_version = $v[1];
+} else {
+	// Main plugin file
+	if ( ! defined( 'CFGP_FILE' ) )			define( 'CFGP_FILE', ABSPATH . '/wp-content/plugins/cf-geoplugin/cf-geoplugin.php' );
+	// Main Plugin root
+	if ( ! defined( 'CFGP_ROOT' ) )			define( 'CFGP_ROOT', ABSPATH . '/wp-content/plugins/cf-geoplugin' );
+}
 if ( ! defined( 'CFGP_VERSION' ) )		define( 'CFGP_VERSION', $cfgp_version);
 // Main website
 if ( ! defined( 'CFGP_STORE' ) )		define( 'CFGP_STORE', 'https://cfgeoplugin.com');
-// Main Plugin root
-if ( ! defined( 'CFGP_ROOT' ) )			define( 'CFGP_ROOT', rtrim(plugin_dir_path(CFGP_FILE), '/') );
+
 // Includes directory
 if ( ! defined( 'CFGP_INCLUDES' ) )		define( 'CFGP_INCLUDES', CFGP_ROOT . '/includes' );
 // Main plugin name
@@ -134,6 +143,7 @@ class CF_Geoplugin_GPS extends CF_Geoplugin_Global
 
 		// Prevent errors and plugin load
 		if(!method_exists('CF_Geoplugin_Global', 'get_instance')) return;
+		if(!$this->check_activation()) return;
 		
 		// Get session
 		$session = array();
