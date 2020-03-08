@@ -53,7 +53,6 @@
 			$.get('https://maps.googleapis.com/maps/api/geocode/json',{
 				key : CFGEO_GPS.key,
 				language : CFGEO_GPS.language,
-				sensor : 'true',
 				latlng : latitude + ',' + longitude
 			}).done(function(data){
 				if(data.status == 'OK')
@@ -140,7 +139,13 @@
 							returns = 'Request could not be processed due to a server error. The request may succeed if you try again.';
 							break;
 					}
-					if(returns) console.log('Google Geocode: ' + returns);
+					if(returns)
+					{
+						if(typeof data.error_message != 'undefined')
+							console.log('Google Geocode: ' + data.error_message);
+						else
+							console.log('Google Geocode: ' + returns);
+					}
 				}
 			});
 		},

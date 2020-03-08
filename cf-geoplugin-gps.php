@@ -8,7 +8,7 @@
  * Plugin Name:       GPS for CF Geo Plugin
  * Plugin URI:        http://cfgeoplugin.com/
  * Description:       WordPress GPS module for the CF Geo Plugin.
- * Version:           1.0.4
+ * Version:           1.0.5
  * Author:            INFINITUM FORM
  * Author URI:        https://infinitumform.com/
  * License:           GPL-2.0+
@@ -71,22 +71,22 @@ if ( defined( 'WP_CF_GEO_DEBUG' ) ){
 }
 
 $cfgp_version = NULL;
-if(file_exists(dirname(__DIR__) . '/cf-geoplugin/cf-geoplugin.php'))
+if(!file_exists(rtrim(plugin_dir_path(__DIR__), '/') . '/cf-geoplugin'))
 {
-	// Main plugin file
-	if ( ! defined( 'CFGP_FILE' ) )			define( 'CFGP_FILE', dirname(__DIR__) . '/cf-geoplugin/cf-geoplugin.php' );
 	// Main Plugin root
-	if ( ! defined( 'CFGP_ROOT' ) )			define( 'CFGP_ROOT', rtrim(plugin_dir_path(CFGP_FILE), '/') );
+	if ( ! defined( 'CFGP_ROOT' ) )			define( 'CFGP_ROOT', rtrim(plugin_dir_path(__DIR__), '/') . '/cf-geoplugin' );
+	// Main plugin file
+	if ( ! defined( 'CFGP_FILE' ) )			define( 'CFGP_FILE', CFGP_ROOT . '/cf-geoplugin.php' );
 	// Current plugin version ( if change, clear also session cache )
 	if(function_exists('get_file_data') && $plugin_data = get_file_data( CFGP_FILE, array('Version' => 'Version'), false ))
 		$cfgp_version = $plugin_data['Version'];
 	else if(preg_match('/\*[\s\t]+?version:[\s\t]+?([0-9.]+)/i',file_get_contents( CFGP_FILE ), $v))
 		$cfgp_version = $v[1];
 } else {
-	// Main plugin file
-	if ( ! defined( 'CFGP_FILE' ) )		define( 'CFGP_FILE', ABSPATH . '/wp-content/plugins/cf-geoplugin/cf-geoplugin.php' );
 	// Main Plugin root
-	if ( ! defined( 'CFGP_ROOT' ) )		define( 'CFGP_ROOT', ABSPATH . '/wp-content/plugins/cf-geoplugin' );
+	if ( ! defined( 'CFGP_ROOT' ) )		define( 'CFGP_ROOT', WP_CONTENT_DIR . '/plugins/cf-geoplugin' );
+	// Main plugin file
+	if ( ! defined( 'CFGP_FILE' ) )		define( 'CFGP_FILE', CFGP_ROOT . '/cf-geoplugin.php' );
 }
 if ( ! defined( 'CFGP_VERSION' ) )		define( 'CFGP_VERSION', $cfgp_version);
 // Main website
@@ -521,7 +521,7 @@ add_action('init', function() {
 /* 
  * Initialize plugin in admin
 */
-if(is_admin()){
+if(is_admin()) {
 	add_action('admin_init', array('CF_Geoplugin_GPS', 'admin_init'));
 }
 endif;
