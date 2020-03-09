@@ -8,7 +8,7 @@
  * Plugin Name:       GPS for CF Geo Plugin
  * Plugin URI:        http://cfgeoplugin.com/
  * Description:       WordPress GPS module for the CF Geo Plugin.
- * Version:           1.0.5
+ * Version:           1.0.6
  * Author:            INFINITUM FORM
  * Author URI:        https://infinitumform.com/
  * License:           GPL-2.0+
@@ -70,23 +70,34 @@ if ( defined( 'WP_CF_GEO_DEBUG' ) ){
 	}
 }
 
-$cfgp_version = NULL;
-if(!file_exists(rtrim(plugin_dir_path(__DIR__), '/') . '/cf-geoplugin'))
+// Find wp-admin file path
+if ( strrpos(WP_CONTENT_DIR, '/wp-content/', 1) !== false) {
+    $WP_ADMIN_DIR = substr(WP_CONTENT_DIR, 0, -10) . 'wp-admin';
+} else {
+    $WP_ADMIN_DIR = substr(WP_CONTENT_DIR, 0, -11) . '/wp-admin';
+}
+if (!defined('WP_ADMIN_DIR')) define('WP_ADMIN_DIR', $WP_ADMIN_DIR);
+
+if(file_exists(WP_PLUGIN_DIR . '/cf-geoplugin'))
 {
 	// Main Plugin root
-	if ( ! defined( 'CFGP_ROOT' ) )			define( 'CFGP_ROOT', rtrim(plugin_dir_path(__DIR__), '/') . '/cf-geoplugin' );
+	if ( ! defined( 'CFGP_ROOT' ) )			define( 'CFGP_ROOT', WP_PLUGIN_DIR . '/cf-geoplugin' );
 	// Main plugin file
 	if ( ! defined( 'CFGP_FILE' ) )			define( 'CFGP_FILE', CFGP_ROOT . '/cf-geoplugin.php' );
-	// Current plugin version ( if change, clear also session cache )
-	if(function_exists('get_file_data') && $plugin_data = get_file_data( CFGP_FILE, array('Version' => 'Version'), false ))
-		$cfgp_version = $plugin_data['Version'];
-	else if(preg_match('/\*[\s\t]+?version:[\s\t]+?([0-9.]+)/i',file_get_contents( CFGP_FILE ), $v))
-		$cfgp_version = $v[1];
 } else {
 	// Main Plugin root
 	if ( ! defined( 'CFGP_ROOT' ) )		define( 'CFGP_ROOT', WP_CONTENT_DIR . '/plugins/cf-geoplugin' );
 	// Main plugin file
 	if ( ! defined( 'CFGP_FILE' ) )		define( 'CFGP_FILE', CFGP_ROOT . '/cf-geoplugin.php' );
+}
+// Current plugin version ( if change, clear also session cache )
+$cfgp_version = NULL;
+if(file_exists(CFGP_FILE))
+{
+	if(function_exists('get_file_data') && $plugin_data = get_file_data( CFGP_FILE, array('Version' => 'Version'), false ))
+		$cfgp_version = $plugin_data['Version'];
+	if(!$cfgp_version && preg_match('/\*[\s\t]+?version:[\s\t]+?([0-9.]+)/i',file_get_contents( CFGP_FILE ), $v))
+		$cfgp_version = $v[1];
 }
 if ( ! defined( 'CFGP_VERSION' ) )		define( 'CFGP_VERSION', $cfgp_version);
 // Main website
@@ -116,7 +127,7 @@ if ( ! defined( 'CFGP_GPS_NAME' ) )		define( 'CFGP_GPS_NAME', 'cf-geoplugin-gps'
 $cfgp_gps_version = NULL;
 if(function_exists('get_file_data') && $plugin_data = get_file_data( CFGP_GPS_FILE, array('Version' => 'Version'), false ))
 	$cfgp_gps_version = $plugin_data['Version'];
-else if(preg_match('/\*[\s\t]+?version:[\s\t]+?([0-9.]+)/i',file_get_contents( CFGP_GPS_FILE ), $v))
+if(!$cfgp_gps_version && preg_match('/\*[\s\t]+?version:[\s\t]+?([0-9.]+)/i',file_get_contents( CFGP_GPS_FILE ), $v))
 	$cfgp_gps_version = $v[1];
 if ( ! defined( 'CFGP_GPS_VERSION' ) )	define( 'CFGP_GPS_VERSION', $cfgp_gps_version);
 
@@ -439,7 +450,7 @@ class CF_Geoplugin_GPS extends CF_Geoplugin_Global
 	 */
 	public static function activation(){
 		if( !function_exists('get_plugin_data') ){
-			require_once( ABSPATH . 'wp-admin/includes/plugin.php' );
+			require_once( WP_ADMIN_DIR . '/includes/plugin.php' );
 		}
 		// dependent plugin
 		$parent_plugin = 'cf-geoplugin/cf-geoplugin.php';
