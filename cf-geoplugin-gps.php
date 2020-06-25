@@ -5,10 +5,10 @@
  * @package           CF_Geoplugin_GPS
  *
  * @wordpress-plugin
- * Plugin Name:       GPS for CF Geo Plugin
+ * Plugin Name:       WordPress Geo Plugin GPS extension
  * Plugin URI:        http://cfgeoplugin.com/
  * Description:       WordPress GPS module for the CF Geo Plugin.
- * Version:           1.0.6
+ * Version:           1.0.7
  * Author:            INFINITUM FORM
  * Author URI:        https://infinitumform.com/
  * License:           GPL-2.0+
@@ -131,6 +131,24 @@ if(!$cfgp_gps_version && preg_match('/\*[\s\t]+?version:[\s\t]+?([0-9.]+)/i',fil
 	$cfgp_gps_version = $v[1];
 if ( ! defined( 'CFGP_GPS_VERSION' ) )	define( 'CFGP_GPS_VERSION', $cfgp_gps_version);
 
+// Check if is multisite installation
+if( ! defined( 'CFGP_MULTISITE' ) && defined( 'WP_ALLOW_MULTISITE' ) && WP_ALLOW_MULTISITE && defined( 'MULTISITE' ) && MULTISITE )			
+{
+	define( 'CFGP_MULTISITE', WP_ALLOW_MULTISITE );
+}
+
+if( ! defined( 'CFGP_MULTISITE' ) )			
+{
+    // New safer approach
+    if( !function_exists( 'is_plugin_active_for_network' ) )
+		include WP_ADMIN_DIR . '/includes/plugin.php';
+
+	if(file_exists(WP_ADMIN_DIR . '/includes/plugin.php'))
+		define( 'CFGP_MULTISITE', is_plugin_active_for_network( CFGP_ROOT . '/cf-geoplugin-gps.php' ) );
+}
+
+if( ! defined( 'CFGP_MULTISITE' ) ) define( 'CFGP_MULTISITE', false );
+
 /* 
  * Construct functons and shortcodes for the displaying user informations
 */
@@ -178,13 +196,65 @@ class CF_Geoplugin_GPS extends CF_Geoplugin_Global
 		// Add shortcodes to CF Geo Plugin table
 		$this->add_action('page-cf-geoplugin-shortcode-table-address', 'shortcode_table');
 		$this->add_action('page-cf-geoplugin-beta-shortcode-table-address', 'beta_shortcode_table');
+		$this->add_action('page-cf-geoplugin-tag-table-address', 'tags_table');
 		
 		// Load ajax for GPS data setup
 		$this->add_action('wp_ajax_cf_geoplugin_gps_set', 'ajax_set');
 		$this->add_action('wp_ajax_nopriv_cf_geoplugin_gps_set', 'ajax_set');
 		$this->add_filter('cf_geeoplugin_api_get_geodata', 'api_get_geodata', 1, 1);
 		$this->add_filter('cf_geeoplugin_api_render_response', 'api_render_response', 1, 1);
+		
+		// Plugin update message
+		$this->add_action( 'in_plugin_update_message-cf-geoplugin-gps/cf-geoplugin-gps.php', 'in_plugin_update_message', 10, 2 );
 	}
+	
+	/**
+	 * Plugin update message
+	 */
+	public function in_plugin_update_message($args, $response) {
+			
+		//	echo '<pre>', var_dump($response), '</pre>';
+			
+		   if (isset($response->upgrade_notice) && strlen(trim($response->upgrade_notice)) > 0) : ?>
+<style>
+.cf-geoplugin-upgrade-notice{
+	padding: 10px;
+	color: #000;
+	margin-top: 10px
+}
+.cf-geoplugin-upgrade-notice-list ol{
+	list-style-type: decimal;
+	padding-left:0;
+	margin-left: 15px;
+}
+.cf-geoplugin-upgrade-notice + p{
+	display:none;
+}
+.cf-geoplugin-upgrade-notice-info{
+	margin-top:32px;
+	font-weight:600;
+}
+</style>
+<div class="cf-geoplugin-upgrade-notice">
+	<h3><?php printf(__('Important upgrade notice for the version %s:', CFGP_GPS_NAME), $response->new_version); ?></h3>
+	<div class="cf-geoplugin-upgrade-notice-list">
+		<?php echo str_replace(
+			array(
+				'<ul>',
+				'</ul>'
+			),array(
+				'<ol>',
+				'</ol>'
+			),
+			$response->upgrade_notice
+		); ?>
+	</div>
+	<div class="cf-geoplugin-upgrade-notice-info">
+		<?php _e('NOTE: Before doing the update, it would be a good idea to backup your WordPress installations and settings.', CFGP_GPS_NAME); ?>
+	</div>
+</div> 
+		    <?php endif;
+		}
 	
 	/**
 	 * Add new fields to CF Geo Plugin shortcode
@@ -211,50 +281,6 @@ class CF_Geoplugin_GPS extends CF_Geoplugin_Global
 		}
 		return $response;
 	}
-	
-	/**
-	 * Add beta shortcodes to CF Geo Plugin table
-	 */
-	function beta_shortcode_table( $str ){
-		if(!isset($_SESSION[ CFGP_PREFIX . 'api_session' ])) return;
-		
-		$session = $_SESSION[ CFGP_PREFIX . 'api_session' ];
-	?>
-	<?php if(isset($session['street'])) : ?>
-		<tr>
-			<td><kbd>[cfgeo_street]</kbd> <i class="badge">(GPS)</i></td>
-			<td><?php echo $session['street']; ?></td>
-		</tr>
-	<?php endif; ?>
-	<?php if(isset($session['street_number'])) : ?>
-		<tr>
-			<td><kbd>[cfgeo_street_number]</kbd> <i class="badge">(GPS)</i></td>
-			<td><?php echo $session['street_number']; ?></td>
-		</tr>
-	<?php endif; ?>
-	<?php }
-	
-	/**
-	 * Add shortcodes to CF Geo Plugin table
-	 */
-	function shortcode_table( $str ){
-		if(!isset($_SESSION[ CFGP_PREFIX . 'api_session' ])) return;
-		
-		$session = $_SESSION[ CFGP_PREFIX . 'api_session' ];
-	?>
-	<?php if(isset($session['street'])) : ?>
-		<tr>
-			<td><kbd>[cfgeo return="street"]</kbd> <i class="badge">(GPS)</i></td>
-			<td><?php echo $session['street']; ?></td>
-		</tr>
-	<?php endif; ?>
-	<?php if(isset($session['street_number'])) : ?>
-		<tr>
-			<td><kbd>[cfgeo return="street_number"]</kbd> <i class="badge">(GPS)</i></td>
-			<td><?php echo $session['street_number']; ?></td>
-		</tr>
-	<?php endif; ?>
-	<?php }
 	
 	/**
 	 * Add script to footer
@@ -289,6 +315,72 @@ class CF_Geoplugin_GPS extends CF_Geoplugin_Global
 		}
 		wp_die(1);
 	}
+	
+	/**
+	 * Add shortcodes to CF Geo Plugin table
+	 */
+	function shortcode_table( $str ){
+		if(!isset($_SESSION[ CFGP_PREFIX . 'api_session' ])) return;
+		
+		$session = $_SESSION[ CFGP_PREFIX . 'api_session' ];
+	?>
+	<?php if(isset($session['street'])) : ?>
+		<tr>
+			<td><kbd>[cfgeo return="street"]</kbd> <i class="badge">(GPS)</i></td>
+			<td><?php echo $session['street']; ?></td>
+		</tr>
+	<?php endif; ?>
+	<?php if(isset($session['street_number'])) : ?>
+		<tr>
+			<td><kbd>[cfgeo return="street_number"]</kbd> <i class="badge">(GPS)</i></td>
+			<td><?php echo $session['street_number']; ?></td>
+		</tr>
+	<?php endif; ?>
+	<?php }
+	
+	/**
+	 * Add beta shortcodes to CF Geo Plugin table
+	 */
+	function beta_shortcode_table( $str ){
+		if(!isset($_SESSION[ CFGP_PREFIX . 'api_session' ])) return;
+		
+		$session = $_SESSION[ CFGP_PREFIX . 'api_session' ];
+	?>
+	<?php if(isset($session['street'])) : ?>
+		<tr>
+			<td><kbd>[cfgeo_street]</kbd> <i class="badge">(GPS)</i></td>
+			<td><?php echo $session['street']; ?></td>
+		</tr>
+	<?php endif; ?>
+	<?php if(isset($session['street_number'])) : ?>
+		<tr>
+			<td><kbd>[cfgeo_street_number]</kbd> <i class="badge">(GPS)</i></td>
+			<td><?php echo $session['street_number']; ?></td>
+		</tr>
+	<?php endif; ?>
+	<?php }
+	
+	/**
+	 * Add tags to CF Geo Plugin table
+	 */
+	function tags_table( $str ){
+		if(!isset($_SESSION[ CFGP_PREFIX . 'api_session' ])) return;
+		
+		$session = $_SESSION[ CFGP_PREFIX . 'api_session' ];
+	?>
+	<?php if(isset($session['street'])) : ?>
+		<tr>
+			<td><kbd>%%street%%</kbd> <i class="badge">(GPS)</i></td>
+			<td><?php echo $session['street']; ?></td>
+		</tr>
+	<?php endif; ?>
+	<?php if(isset($session['street_number'])) : ?>
+		<tr>
+			<td><kbd>%%street_number%%</kbd> <i class="badge">(GPS)</i></td>
+			<td><?php echo $session['street_number']; ?></td>
+		</tr>
+	<?php endif; ?>
+	<?php }
 	
 	/**
 	 * Sanitize string or array (FUTURE REMOVED)
@@ -342,15 +434,29 @@ class CF_Geoplugin_GPS extends CF_Geoplugin_Global
 			CFGP_GPS_NAME . '-gps',
 			'CFGEO_GPS',
 			array(
-				'ajax_url'			=> self_admin_url( 'admin-ajax.php' ),
+				'ajax_url'		=> admin_url( 'admin-ajax.php' ),
 				'key'			=> $this->option['map_api_key'],
 				'language'		=> get_bloginfo('language'),
-				'nonce'			=> wp_create_nonce( "cf-geoplugin-gps-set" )
+				'nonce'			=> wp_create_nonce( 'cf-geoplugin-gps-set' ),
+				'label'			=> array(
+					'ZERO_RESULTS'		=> __('There is no results for this search.',CFGP_GPS_NAME),
+					'OVER_DAILY_LIMIT'		=> __('Your daily limit is reached. Check your billing settings.',CFGP_GPS_NAME),
+					'OVER_QUERY_LIMIT'		=> __('Your account quota is reached.',CFGP_GPS_NAME),
+					'REQUEST_DENIED'		=> __('Your request is denied.',CFGP_GPS_NAME),
+					'INVALID_REQUEST'		=> __('Your send bad or broken request to you API call.',CFGP_GPS_NAME),
+					'DATA_UNKNOWN_ERROR'			=> __('Request could not be processed due to a server error. The request may succeed if you try again.',CFGP_GPS_NAME),
+					'PERMISSION_DENIED'		=> __('User denied the request for Geolocation.',CFGP_GPS_NAME),
+					'POSITION_UNAVAILABLE'	=> __('Location information is unavailable.',CFGP_GPS_NAME),
+					'TIMEOUT'				=> __('The request to get user location timed out.',CFGP_GPS_NAME),
+					'UNKNOWN_ERROR'			=> __('An unknown error occurred.',CFGP_GPS_NAME),
+					'not_supported'			=> __('Geolocation is not supported by this browser.',CFGP_GPS_NAME),
+					'google_geocode'		=> __('Google Geocode: %s',CFGP_GPS_NAME),
+				)
 			)
 		);
 		wp_enqueue_script( CFGP_GPS_NAME . '-gps' );
 	}
-	
+
 	/* 
 	 * Get plugin version
 	*/
