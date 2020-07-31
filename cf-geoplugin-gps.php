@@ -8,7 +8,7 @@
  * Plugin Name:       WordPress Geo Plugin GPS extension
  * Plugin URI:        http://cfgeoplugin.com/
  * Description:       WordPress GPS module for the CF Geo Plugin.
- * Version:           1.0.7
+ * Version:           1.0.8
  * Author:            INFINITUM FORM
  * Author URI:        https://infinitumform.com/
  * License:           GPL-2.0+
@@ -189,8 +189,12 @@ class CF_Geoplugin_GPS extends CF_Geoplugin_Global
 		$this->add_action('plugins_loaded', 'load_textdomain');
 		
 		// Add script to footer
-		if(!isset($session['gps']) || (isset($session['gps']) && !$session['gps'])){
+		if(!isset($session['gps']) || (isset($session['gps']) && $session['gps']!=1)){
 			$this->add_action( 'wp_enqueue_scripts', 'register_scripts' );
+		}
+		
+		if(isset($_GET['gps']) && $_GET['gps'] == 1){
+			$this->add_action('send_headers', 'clear_cache');
 		}
 		
 		// Add shortcodes to CF Geo Plugin table
@@ -206,6 +210,14 @@ class CF_Geoplugin_GPS extends CF_Geoplugin_Global
 		
 		// Plugin update message
 		$this->add_action( 'in_plugin_update_message-cf-geoplugin-gps/cf-geoplugin-gps.php', 'in_plugin_update_message', 10, 2 );
+	}
+	
+	public function clear_cache(){
+		header("Expires: Tue, 01 Jan 2000 00:00:00 GMT");
+		header("Last-Modified: " . gmdate("D, d M Y H:i:s") . " GMT");
+		header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
+		header("Cache-Control: post-check=0, pre-check=0", false);
+		header("Pragma: no-cache");
 	}
 	
 	/**
@@ -312,8 +324,17 @@ class CF_Geoplugin_GPS extends CF_Geoplugin_Global
 			$_SESSION[ $session_api ] = array_merge($session, $gps);
 			$session_expire = CFGP_PREFIX . 'session_expire';
 			$_SESSION[ $session_expire ] = (time() + (60 * 60 * 24));
+			
+			header("Expires: Tue, 01 Jan 2000 00:00:00 GMT");
+			header("Last-Modified: " . gmdate("D, d M Y H:i:s") . " GMT");
+			header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
+			header("Cache-Control: post-check=0, pre-check=0", false);
+			header("Pragma: no-cache");
+
+			header('Content-Type: application/json');
+			wp_die(json_encode($_SESSION));
 		}
-		wp_die(1);
+		wp_die(0);
 	}
 	
 	/**

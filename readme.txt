@@ -5,7 +5,7 @@ Tags: gps, geolocation, cf-geoplugin, woocommerce, store-locator, seo, google-ma
 Requires at least: 3.0
 Tested up to: 5.4
 Requires PHP: 5.6.0
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -71,6 +71,10 @@ No! This plugin cannot be used to track visitors. Plugin only return some basic 
 
 == Changelog ==
 
+= 1.0.8 =
+* IMPORTANT UPDATE: Geocode API update
+* IMPORTANT UPDATE: Fixed constant refreshing
+
 = 1.0.7 =
 * IMPORTANT UPDATE: Multisite support
 * IMPORTANT UPDATE: Translation support
@@ -92,8 +96,6 @@ No! This plugin cannot be used to track visitors. Plugin only return some basic 
 = 1.0.3 =
 * Improved sanitization
 
-== Upgrade Notice ==
-
 = 1.0.4 =
 * Added WordPress 5.3 support
 
@@ -108,6 +110,12 @@ No! This plugin cannot be used to track visitors. Plugin only return some basic 
 
 = 1.0.0 =
 * Adding GPS support for the CF Geo Plugin
+
+== Upgrade Notice ==
+
+= 1.0.8 =
+* IMPORTANT UPDATE: Geocode API update
+* IMPORTANT UPDATE: Fixed constant refreshing
 
 == Upgrade Notice ==
 
