@@ -69,6 +69,10 @@
 						geo.regionName = geo.political.long_name;
 					}
 					
+					if(geo.postal_code){
+						geo.zip = geo.postal_code.long_name;
+					}
+					
 					if(geo.route){
 						geo.street = geo.route.long_name;
 					}
