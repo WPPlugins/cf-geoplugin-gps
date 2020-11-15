@@ -8,7 +8,7 @@
  * Plugin Name:       WordPress Geo Plugin GPS extension
  * Plugin URI:        http://cfgeoplugin.com/
  * Description:       WordPress GPS module for the CF Geo Plugin.
- * Version:           1.0.9
+ * Version:           1.0.10
  * Author:            INFINITUM FORM
  * Author URI:        https://infinitumform.com/
  * License:           GPL-2.0+
@@ -351,10 +351,12 @@ class CF_Geoplugin_GPS extends CF_Geoplugin_Global
 		
 		if(!empty($session) && !empty($gps))
 		{
+			session_start();
 			$_SESSION[ $session_api ] = array_merge($session, $gps);
 			$session_expire = CFGP_PREFIX . 'session_expire';
 			$_SESSION[ $session_expire ] = (time() + (60 * CFGP_GPS_SESSION));
-
+			session_write_close();
+			
 			header('Content-Type: application/json');
 			wp_die(json_encode($_SESSION));
 		}
@@ -662,7 +664,10 @@ class CF_Geoplugin_GPS extends CF_Geoplugin_Global
 					unset($_SESSION[ $key ]);
 				}
 			}
+			
+			session_start();
 			$_SESSION[CFGP_PREFIX . 'session_expire'] = (time() + (60 * CFGP_GPS_SESSION));
+			session_write_close();
 		}
 	}
 }
@@ -686,4 +691,6 @@ add_action('init', function() {
 if(is_admin()) {
 	add_action('admin_init', array('CF_Geoplugin_GPS', 'admin_init'));
 }
+
+
 endif;

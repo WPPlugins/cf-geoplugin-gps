@@ -5,7 +5,7 @@ Tags: gps, geolocation, cf-geoplugin, geocoding, google-maps, woocommerce, store
 Requires at least: 3.0
 Tested up to: 5.4
 Requires PHP: 5.6.0
-Stable tag: 1.0.9
+Stable tag: 1.0.10
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,6 +70,9 @@ It is very complicated to get GPS information and this data is sensitive. We mus
 No! This plugin cannot be used to track visitors. Plugin only returns some basic geo information and saves to session on the 5 minutes. 
 
 == Changelog ==
+
+= 1.0.10 =
+* Fixed issue with `session_write_close()`
 
 = 1.0.9 =
 * IMPORTANT UPDATE: Fixed page redirection
