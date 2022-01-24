@@ -8,7 +8,7 @@
  * Plugin Name:       WordPress Geo Plugin GPS extension
  * Plugin URI:        http://cfgeoplugin.com/
  * Description:       WordPress GPS module for the CF Geo Plugin.
- * Version:           1.0.10
+ * Version:           1.1.0
  * Author:            INFINITUM FORM
  * Author URI:        https://infinitumform.com/
  * License:           GPL-2.0+
@@ -161,6 +161,33 @@ if(file_exists(CFGP_INCLUDES . '/class-cf-geoplugin-global.php')) {
 	class CF_Geoplugin_Global {}
 }
 
+function cfgp_gps_sessions_start() {
+	if (version_compare(PHP_VERSION, '7.0.0', '>=')) {
+		if(function_exists('session_status') && session_status() == PHP_SESSION_NONE) {
+			session_start(apply_filters( 'cf_geoplugin_php7_session_options', array(
+			  'cache_limiter' => 'private_no_expire',
+			  'read_and_close' => false
+			)));
+		}
+	}
+	else if (version_compare(PHP_VERSION, '5.4.0', '>=') && version_compare(PHP_VERSION, '7.0.0', '<'))
+	{
+		if (function_exists('session_status') && session_status() == PHP_SESSION_NONE) {
+			session_cache_limiter('private_no_expire');
+			session_start();
+		}
+	}
+	else
+	{
+		if(session_id() == '') {
+			if(version_compare(PHP_VERSION, '4.0.0', '>=')){
+				session_cache_limiter('private_no_expire');
+			}
+			session_start();
+		}
+	}
+}
+
 class CF_Geoplugin_GPS extends CF_Geoplugin_Global
 {
 	// Current version
@@ -171,14 +198,17 @@ class CF_Geoplugin_GPS extends CF_Geoplugin_Global
 	private $option = array();
 	
 	function __construct(){
-
+		cfgp_gps_sessions_start();
+		
 		// Prevent errors and plugin load
 		if(!method_exists('CF_Geoplugin_Global', 'get_instance')) return;
 		if(!$this->check_activation()) return;
 		
 		// Get session
 		$session = array();
+		cfgp_gps_sessions_start();
 		if( isset($_SESSION[ CFGP_PREFIX . 'api_session' ]) ) $session = $_SESSION[ CFGP_PREFIX . 'api_session' ];
+		// session_write_close();
 		
 		// Construct global properties
 		$this->version = self::version();
@@ -240,11 +270,42 @@ class CF_Geoplugin_GPS extends CF_Geoplugin_Global
 	}
 	
 	public function clear_cache(){
+		global $post, $user;
+		
+		// Standard cache
 		header("Expires: Tue, 01 Jan 2000 00:00:00 GMT");
 		header("Last-Modified: " . gmdate("D, d M Y H:i:s") . " GMT");
 		header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
 		header("Cache-Control: post-check=0, pre-check=0", false);
 		header("Pragma: no-cache");
+		
+		if(function_exists('nocache_headers')) {
+			nocache_headers();
+		}
+		
+		// Flush WP cache
+		if (function_exists('w3tc_flush_all')) {
+			wp_cache_flush();
+		}
+		
+		// W3 Total Cache
+		if (function_exists('w3tc_flush_all')) {
+			w3tc_flush_all();
+		}
+		
+		// WP Fastest Cache
+		if (function_exists('wpfc_clear_all_cache')) {
+			wpfc_clear_all_cache(true);
+		}
+		
+		// Clean stanrad WP cache
+		if($post && function_exists('clean_post_cache')) {
+			clean_post_cache( $post );
+		}
+		
+		if($user && function_exists('clean_post_cache')) {
+			clean_user_cache( $user );
+		}
 	}
 	
 	/**
@@ -299,6 +360,7 @@ class CF_Geoplugin_GPS extends CF_Geoplugin_Global
 	 * Add new fields to CF Geo Plugin shortcode
 	 */
 	function api_render_response($response){
+		cfgp_gps_sessions_start();
 		if(!isset($_SESSION[ CFGP_PREFIX . 'api_session' ])) return $response;
 		
 		$render = array();
@@ -306,7 +368,7 @@ class CF_Geoplugin_GPS extends CF_Geoplugin_Global
 		
 		if(isset($session['street'])) $render['street'] = $session['street'];
 		if(isset($session['street_number'])) $render['street_number'] = $session['street_number'];
-		
+		// session_write_close();
 		return $this->array_splice_after_key($response, 'city', $render);
 	}
 	
@@ -314,10 +376,12 @@ class CF_Geoplugin_GPS extends CF_Geoplugin_Global
 	 * Set new session to geodata API
 	 */
 	function api_get_geodata($response){
+		cfgp_gps_sessions_start();
 		if(isset($_SESSION[ CFGP_PREFIX . 'api_session' ]) && $_SESSION[ CFGP_PREFIX . 'api_session' ]['gps'])
 		{
 			$response = array_merge($response, $_SESSION[ CFGP_PREFIX . 'api_session' ]);
 		}
+		// session_write_close();
 		return $response;
 	}
 	
@@ -325,9 +389,11 @@ class CF_Geoplugin_GPS extends CF_Geoplugin_Global
 	 * Add script to footer
 	 */
 	function ajax_set() {
-		check_ajax_referer( 'cf-geoplugin-gps-set', '_ajax_nonce' );
+		cfgp_gps_sessions_start();
 		
-		$this->clear_cache();
+		check_ajax_referer( 'cf-geoplugin-gps-set', '_ajax_nonce' );
+		cfgp_gps_sessions_start();
+	//	$this->clear_cache();
 		
 		if(!isset($_REQUEST['data'])) wp_die(-1);
 		
@@ -349,27 +415,35 @@ class CF_Geoplugin_GPS extends CF_Geoplugin_Global
 		}
 		$gps['gps'] = 1;
 		
+	//	var_dump($_REQUEST);
+		
 		if(!empty($session) && !empty($gps))
 		{
-			session_start();
 			$_SESSION[ $session_api ] = array_merge($session, $gps);
 			$session_expire = CFGP_PREFIX . 'session_expire';
 			$_SESSION[ $session_expire ] = (time() + (60 * CFGP_GPS_SESSION));
-			session_write_close();
+			$returns = $_SESSION;
+			// session_write_close();
 			
 			header('Content-Type: application/json');
-			wp_die(json_encode($_SESSION));
+			wp_die(json_encode($returns));
 		}
-		wp_die(0);
+		else
+		{
+			// session_write_close();
+			wp_die(0);
+		}
 	}
 	
 	/**
 	 * Add shortcodes to CF Geo Plugin table
 	 */
 	function shortcode_table( $str ){
+		cfgp_gps_sessions_start();
 		if(!isset($_SESSION[ CFGP_PREFIX . 'api_session' ])) return;
 		
 		$session = $_SESSION[ CFGP_PREFIX . 'api_session' ];
+		// session_write_close();
 	?>
 	<?php if(isset($session['street'])) : ?>
 		<tr>
@@ -389,9 +463,11 @@ class CF_Geoplugin_GPS extends CF_Geoplugin_Global
 	 * Add beta shortcodes to CF Geo Plugin table
 	 */
 	function beta_shortcode_table( $str ){
+		cfgp_gps_sessions_start();
 		if(!isset($_SESSION[ CFGP_PREFIX . 'api_session' ])) return;
 		
 		$session = $_SESSION[ CFGP_PREFIX . 'api_session' ];
+		// session_write_close();
 	?>
 	<?php if(isset($session['street'])) : ?>
 		<tr>
@@ -411,9 +487,11 @@ class CF_Geoplugin_GPS extends CF_Geoplugin_Global
 	 * Add tags to CF Geo Plugin table
 	 */
 	function tags_table( $str ){
+		cfgp_gps_sessions_start();
 		if(!isset($_SESSION[ CFGP_PREFIX . 'api_session' ])) return;
 		
 		$session = $_SESSION[ CFGP_PREFIX . 'api_session' ];
+		// session_write_close();
 	?>
 	<?php if(isset($session['street'])) : ?>
 		<tr>
@@ -654,7 +732,7 @@ class CF_Geoplugin_GPS extends CF_Geoplugin_Global
 				return;
 			}
 		}
-		
+		cfgp_gps_sessions_start();
 		if(isset($_SESSION))
 		{
 			foreach($_SESSION as $key => $val)
@@ -665,9 +743,8 @@ class CF_Geoplugin_GPS extends CF_Geoplugin_Global
 				}
 			}
 			
-			session_start();
 			$_SESSION[CFGP_PREFIX . 'session_expire'] = (time() + (60 * CFGP_GPS_SESSION));
-			session_write_close();
+			// session_write_close();
 		}
 	}
 }

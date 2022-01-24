@@ -3,9 +3,9 @@ Contributors: ivijanstefan, creativform
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=creativform@gmail.com
 Tags: gps, geolocation, cf-geoplugin, geocoding, google-maps, woocommerce, store-locator, seo, geomarketing, geo plugin, geotargeting, geofencing
 Requires at least: 3.0
-Tested up to: 5.4
+Tested up to: 5.9
 Requires PHP: 5.6.0
-Stable tag: 1.0.10
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -71,6 +71,11 @@ No! This plugin cannot be used to track visitors. Plugin only returns some basic
 
 == Changelog ==
 
+= 1.1.0 =
+* Fixed redirection problem
+* Improved session control
+* Improved GPS localization
+
 = 1.0.10 =
 * Fixed issue with `session_write_close()`
 
@@ -120,6 +125,14 @@ No! This plugin cannot be used to track visitors. Plugin only returns some basic
 * Adding GPS support for the CF Geo Plugin
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+* Fixed redirection problem
+* Improved session control
+* Improved GPS localization
+
+= 1.0.10 =
+* Fixed issue with `session_write_close()`
 
 = 1.0.9 =
 * IMPORTANT UPDATE: Fixed page redirection
