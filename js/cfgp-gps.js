@@ -3,7 +3,7 @@
  *
  * @link              http://cfgeoplugin.com/
  * @since             1.0.0
- * @version           1.0.3
+ * @version           1.0.1
  * @package           CF_Geoplugin_GPS
  * @author            INFINITUM FORM
  * @license           GPL-2.0+
@@ -22,6 +22,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
  */
+
 ;(function($){
 	var info = [],
 		// Send GPS position
@@ -101,8 +102,7 @@
 						data : geo,
 						_ajax_nonce : CFGEO_GPS.nonce
 					}).done(function(returns){
-						
-						if(returns && returns!=0 && null!==returns && false !== returns){
+						if(returns){
 							var href = window.location.href;
 							
 							if(href.indexOf('?') > -1)
@@ -120,9 +120,6 @@
 							
 							window.history.forward(1);
 						}
-					}).fail(function(a,b){
-						console.error(a);
-						console.error(b);
 					});
 				}
 				else
