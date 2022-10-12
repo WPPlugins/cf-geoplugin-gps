@@ -47,7 +47,11 @@ if(!class_exists('CFGP_GPS_Init')) : final class CFGP_GPS_Init{
 			CFGP_CLASS . '/Cache_DB.php',				// DB memory control class
 			CFGP_CLASS . '/Defaults.php',				// Default values, data
 			CFGP_CLASS . '/Utilities.php',				// Utilities
+			CFGP_CLASS . '/Options.php',				// Plugin option class
 			CFGP_CLASS . '/Global.php',					// Global class
+			CFGP_CLASS . '/IP.php',						// IP class
+			CFGP_CLASS . '/License.php',				// License class
+			CFGP_CLASS . '/API.php',					// API class
 		));
 		
 		// Fix path on the Windows
@@ -87,9 +91,6 @@ if(!class_exists('CFGP_GPS_Init')) : final class CFGP_GPS_Init{
 	 * @since     2.0.0
 	 */
 	public function textdomain() {
-		if ( is_textdomain_loaded( CFGP_GPS_NAME ) ) {
-			unload_textdomain( CFGP_GPS_NAME );
-		}
 		// Get locale
 		$locale = apply_filters( 'cfgp_plugin_locale', get_locale(), CFGP_GPS_NAME );
 		// We need standard file
@@ -185,6 +186,11 @@ if(!class_exists('CFGP_GPS_Init')) : final class CFGP_GPS_Init{
 			if ( ! current_user_can( 'activate_plugins' ) ) {
 				return;
 			}
+			
+			if ( is_textdomain_loaded( CFGP_GPS_NAME ) ) {
+				unload_textdomain( CFGP_GPS_NAME );
+			}
+		
 			// Add deactivation date
 			if($deactivation = get_option(CFGP_GPS_NAME . '-deactivation')) {
 				$deactivation[] = date('Y-m-d H:i:s');
