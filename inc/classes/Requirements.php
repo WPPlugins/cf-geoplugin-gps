@@ -62,7 +62,20 @@ if(!class_exists('CFGP_GPS_Requirements')) : class CFGP_GPS_Requirements {
 	 */
 	private function validate_main_plugin() {
 		// If plugin exists
-		if( !file_exists(WP_PLUGIN_DIR . "/{$this->cfgp_slug}/{$this->cfgp_slug}.php") ) {
+		
+		$plugin_path = $plugin_active = false;
+		
+		if( file_exists(WP_PLUGIN_DIR . "/{$this->cfgp_slug}/{$this->cfgp_slug}.php") ) {
+			$plugin_path = WP_PLUGIN_DIR . "/{$this->cfgp_slug}/{$this->cfgp_slug}.php";
+			$plugin_active = is_plugin_active("{$this->cfgp_slug}/{$this->cfgp_slug}.php");
+		}
+		
+		if( file_exists(WPMU_PLUGIN_DIR . "/{$this->cfgp_slug}/{$this->cfgp_slug}.php") ) {
+			$plugin_path = WPMU_PLUGIN_DIR . "/{$this->cfgp_slug}/{$this->cfgp_slug}.php";
+			$plugin_active = true;
+		}
+		
+		if( !$plugin_path ) {
 			add_action( 'admin_notices', function () {
 				echo '<div class="notice notice-error">';
 				echo '<p>'.sprintf(__('You need first to install %1$s in order to use this %2$s addon.', CFGP_GPS_NAME), '<a href="https://wordpress.org/plugins/cf-geoplugin/" target="_blank">' . $this->cfgp_title . '</a>', "<b>{$this->title}</b>").'</p>';
@@ -71,7 +84,7 @@ if(!class_exists('CFGP_GPS_Requirements')) : class CFGP_GPS_Requirements {
 			return false;
 		}
 		// If plugin is in version
-		$parent_plugin_data = get_plugin_data(WP_PLUGIN_DIR . "/{$this->cfgp_slug}/{$this->cfgp_slug}.php");
+		$parent_plugin_data = get_plugin_data($plugin_path);
 		if( $parent_plugin_data && version_compare( $parent_plugin_data['Version'], $this->cfgp_version, '<') ) {
 			add_action( 'admin_notices', function () {
 				echo '<div class="notice notice-error">';
@@ -81,7 +94,7 @@ if(!class_exists('CFGP_GPS_Requirements')) : class CFGP_GPS_Requirements {
 			return false;
 		}
 		// If plugin is active
-		if( !is_plugin_active("{$this->cfgp_slug}/{$this->cfgp_slug}.php") ) {
+		if( !$plugin_active ) {
 			add_action( 'admin_notices', function () {
 				echo '<div class="notice notice-error">';
 				echo '<p>'.sprintf(__('%1$s need to be activated in order to use this %2$s addon.', CFGP_GPS_NAME), "<b>{$this->cfgp_title}</b>", "<b>{$this->title}</b>").'</p>';

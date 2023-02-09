@@ -15,7 +15,9 @@ if(!class_exists('CFGP_GPS_Init')) : final class CFGP_GPS_Init{
 		// Do translations
 		add_action('plugins_loaded', array(&$this, 'textdomain'));
 		// Push plugin to be last one
-		add_action('activated_plugin', array(&$this, 'force_plugin_to_be_last_included'));
+		if( strpos(CFGP_FILE, WPMU_PLUGIN_DIR) === false ) {
+			add_action('activated_plugin', array(&$this, 'force_plugin_to_be_last_included'));
+		}
 	}
 	
 	/**
