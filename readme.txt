@@ -1,11 +1,11 @@
 ﻿=== Geo Controller GPS extension  ===
 Contributors: ivijanstefan, creativform
-Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=creativform@gmail.com
+Donate link: https://www.buymeacoffee.com/ivijanstefan
 Tags: gps, geolocation, cf-geoplugin, geo-controller, geocoding, google-maps, woocommerce, store-locator, seo, geomarketing, geo plugin, geotargeting, geofencing
-Requires at least: 4.5
-Tested up to: 6.2
+Requires at least: 6.0
+Tested up to: 6.5
 Requires PHP: 7.0
-Stable tag: 2.1.1
+Stable tag: 2.1.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -73,6 +73,10 @@ It is very complicated to get GPS information and this data is sensitive. We mus
 No! This plugin cannot be used to track visitors. Plugin only returns some basic geo information and saves to session on the 5 minutes. 
 
 == Changelog ==
+
+= 2.1.2 =
+* Improved caching
+* Support for WP version 6.3.x
 
 = 2.1.1 =
 * Added alert for the Google Map API key
