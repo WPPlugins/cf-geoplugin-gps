@@ -61,7 +61,7 @@ if(file_exists(CFGP_FILE))
 if ( ! defined( 'CFGP_VERSION' ) )		define( 'CFGP_VERSION', $cfgp_version);
 
 // Main website
-if ( ! defined( 'CFGP_STORE' ) )		define( 'CFGP_STORE', 'https://cfgeoplugin.com');
+if ( ! defined( 'CFGP_STORE' ) )		define( 'CFGP_STORE', 'https://wpgeocontroller.com');
 
 // Includes directory
 if ( ! defined( 'CFGP_INC' ) )			define( 'CFGP_INC', CFGP_ROOT . DIRECTORY_SEPARATOR . 'inc' );

@@ -1,14 +1,14 @@
 <?php
 /**
- * @link              http://cfgeoplugin.com/
+ * @link              http://wpgeocontroller.com/
  * @since             1.0.0
  * @package           CF_Geoplugin_GPS
  *
  * @wordpress-plugin
  * Plugin Name:       Geo Controller GPS extension
- * Plugin URI:        http://cfgeoplugin.com/
+ * Plugin URI:        http://wpgeocontroller.com/
  * Description:       WordPress GPS module for the Geo Controller Plugin.
- * Version:           2.1.2
+ * Version:           2.1.3
  * Author:            INFINITUM FORM
  * Author URI:        https://infinitumform.com/
  * License:           GPL-2.0+

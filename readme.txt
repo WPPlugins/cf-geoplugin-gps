@@ -5,7 +5,7 @@ Tags: gps, geolocation, cf-geoplugin, geo-controller, geocoding, google-maps, wo
 Requires at least: 6.0
 Tested up to: 6.5
 Requires PHP: 7.0
-Stable tag: 2.1.2
+Stable tag: 2.1.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -73,6 +73,9 @@ It is very complicated to get GPS information and this data is sensitive. We mus
 No! This plugin cannot be used to track visitors. Plugin only returns some basic geo information and saves to session on the 5 minutes. 
 
 == Changelog ==
+
+= 2.1.3 =
+* Moved to new domain wpgeocontroller.com
 
 = 2.1.2 =
 * Improved caching
@@ -186,33 +189,8 @@ No! This plugin cannot be used to track visitors. Plugin only returns some basic
 
 == Upgrade Notice ==
 
-= 2.1.1 =
-* Added alert for the Google Map API key
-
-= 2.1.0 =
-* Removed deprecated code
-* Improved code for the PHP 8.1
-* Included preloader filters `cfgp_gps/preloader`, `cfgp_gps/preloader/default`, `cfgp_gps/preloader/css/enable`, `cfgp_gps/preloader/css` and `cfgp_gps/preloader/html`
-
-= 2.0.9 =
-* Fixed critical error on the pluginactivation
-* Improved plugin cache
-* Improved GPS code
-
-= 2.0.8 =
-* Added support for MU plugins
-
-= 2.0.7 =
-* Improving code
-
-= 2.0.6 =
-* Added new settings
-* Added preloader
-* Refactoring files
-* Improved security
-
-= 2.0.5 =
-* Added support for Geo Controller version 8.3.0
+= 2.1.3 =
+* Moved to new domain wpgeocontroller.com
 
 == Other Notes ==
 
