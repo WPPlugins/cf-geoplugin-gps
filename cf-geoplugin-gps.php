@@ -8,7 +8,7 @@
  * Plugin Name:       Geo Controller GPS extension
  * Plugin URI:        http://wpgeocontroller.com/
  * Description:       WordPress GPS module for the Geo Controller Plugin.
- * Version:           2.1.3
+ * Version:           2.1.4
  * Author:            INFINITUM FORM
  * Author URI:        https://infinitumform.com/
  * License:           GPL-2.0+
