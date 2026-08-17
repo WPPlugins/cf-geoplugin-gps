@@ -3,9 +3,9 @@ Contributors: ivijanstefan, creativform
 Donate link: https://www.buymeacoffee.com/ivijanstefan
 Tags: gps, geolocation, cf-geoplugin, geo-controller, geocoding
 Requires at least: 6.0
-Tested up to: 6.9
+Tested up to: 7.1
 Requires PHP: 7.0
-Stable tag: 2.1.4
+Stable tag: 2.1.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -108,6 +108,9 @@ It is very complicated to get GPS information and this data is sensitive. We mus
 No! This plugin cannot be used to track visitors. Plugin only returns some basic geo information and saves to session on the 5 minutes. 
 
 == Changelog ==
+
+= 2.1.5 =
+* Confirmed compatibility with WordPress 7.1
 
 = 2.1.4 =
 * Added support for the WordPress version 6.6
@@ -227,6 +230,9 @@ No! This plugin cannot be used to track visitors. Plugin only returns some basic
 * Adding GPS support for the Geo Controller
 
 == Upgrade Notice ==
+
+= 2.1.5 =
+* Confirmed compatibility with WordPress 7.1
 
 = 2.1.4 =
 * Added support for the WordPress version 6.6
