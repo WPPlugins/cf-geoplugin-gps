@@ -1,0 +1,169 @@
+# Geo Controller GPS extension translation template.
+# This file is distributed under the same license as the Geo Controller GPS extension package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Geo Controller GPS extension 2.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cf-geoplugin-"
+"gps/\n"
+"POT-Creation-Date: 2026-12-12 17:58+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+
+#: inc/classes/GPS.php:137 inc/classes/GPS.php:169
+msgid "Disable"
+msgstr ""
+
+#: inc/classes/GPS.php:139
+msgid "Use the current website-restricted key"
+msgstr ""
+
+#: inc/classes/GPS.php:147
+msgid "GPS Extension Settings"
+msgstr ""
+
+#: inc/classes/GPS.php:151
+msgid "Enable GPS"
+msgstr ""
+
+#: inc/classes/GPS.php:152
+msgid ""
+"Enable device-based location correction to improve the accuracy of GeoAPI "
+"geolocation data."
+msgstr ""
+
+#: inc/classes/GPS.php:154
+msgid "Yes"
+msgstr ""
+
+#: inc/classes/GPS.php:154
+msgid "No"
+msgstr ""
+
+#: inc/classes/GPS.php:159
+msgid "Google reverse geocoding"
+msgstr ""
+
+#: inc/classes/GPS.php:160
+msgid ""
+"Save a website-restricted key in the Google Map tab first. Enable billing, "
+"Maps JavaScript API, and Geocoding API before authorizing the key for "
+"browser use. Confirm again after changing the key."
+msgstr ""
+
+#: inc/classes/GPS.php:167
+msgid "Enable GPS preloader"
+msgstr ""
+
+#: inc/classes/GPS.php:169
+msgid "Enable"
+msgstr ""
+
+#: inc/classes/GPS.php:174
+msgid "Preloader image URL"
+msgstr ""
+
+#: inc/classes/GPS.php:202
+msgid "Device location is unavailable in this browser."
+msgstr ""
+
+#: inc/classes/GPS.php:203
+msgid "Location permission is off. You can change it in your browser settings."
+msgstr ""
+
+#: inc/classes/GPS.php:204
+msgid "Your device could not determine its location. You can try again."
+msgstr ""
+
+#: inc/classes/GPS.php:205
+msgid "Finding your device location timed out. You can try again."
+msgstr ""
+
+#: inc/classes/GPS.php:206
+msgid "Could not update your device location on this site. You can try again."
+msgstr ""
+
+#: inc/classes/GPS.php:207
+msgid "Your device location is active. Google Maps could not find an address."
+msgstr ""
+
+#: inc/classes/GPS.php:220
+msgid ""
+"Share your device coordinates and any available altitude and accuracy with "
+"this site for up to 15 minutes. Your browser will ask for permission."
+msgstr ""
+
+#: inc/classes/GPS.php:221
+msgid "This site is using your device location for this visit."
+msgstr ""
+
+#: inc/classes/GPS.php:223
+msgid ""
+"If you continue, your browser will also send your device coordinates to "
+"Google Maps to find your address."
+msgstr ""
+
+#: inc/classes/GPS.php:224
+msgid "Google Privacy Policy"
+msgstr ""
+
+#: inc/classes/GPS.php:226
+msgid "Use my device location"
+msgstr ""
+
+#: inc/classes/GPS.php:227
+msgid "Stop using device location"
+msgstr ""
+
+#: inc/classes/GPS.php:259
+msgid "Geo Controller GPS Preloader Icon"
+msgstr ""
+
+#: inc/classes/Requirements.php:33
+msgid ""
+"Geo Controller GPS extension requires an active Geo Controller 9.1.0 or "
+"later, WordPress 6.0 or later, and PHP 7.0 or later."
+msgstr ""
+
+#: inc/classes/Requirements.php:43
+msgid ""
+"If you choose to use your device location, your browser asks for location "
+"permission. If you allow it, this site receives your coordinates and "
+"available altitude and accuracy measurements. It keeps them in an encrypted, "
+"same-site browser cookie for up to 15 minutes to improve the location used "
+"for your visit. Your browser may use its own services to determine your "
+"location."
+msgstr ""
+
+#: inc/classes/Requirements.php:44
+msgid ""
+"If the site offers Google reverse geocoding, choosing to use your device "
+"location also authorizes your browser to send latitude and longitude to "
+"Google Maps to find your address. Google also receives network and browser "
+"request information. Address fields are used and kept in memory on the "
+"current page. GeoAPI continues to use IP-based data."
+msgstr ""
+
+#. translators: %1$s: Google Privacy Policy URL. %2$s: Google Maps terms URL.
+#: inc/classes/Requirements.php:47
+#, php-format
+msgid ""
+"See the <a href=\"%1$s\">Google Privacy Policy</a> and <a "
+"href=\"%2$s\">Google Maps terms</a>. For IP location processing, see the "
+"separate Geo Controller privacy information for this site."
+msgstr ""
+
+#: inc/classes/Requirements.php:53
+msgid "Geo Controller GPS extension"
+msgstr ""
+
+#. Plugin description
+#: cf-geoplugin-gps.php:11
+msgid "Improve Geo Controller location with visitor-approved browser coordinates and optional reverse geocoding."
+msgstr ""

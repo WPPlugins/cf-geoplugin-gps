@@ -1,0 +1,36 @@
+#cfgp-gps-controls {
+	margin: 1rem auto;
+	padding: 0 1rem;
+	max-width: 48rem;
+}
+
+#cfgp-gps-controls [hidden], #cfgp-gps-controls[hidden], #cf-geoplugin-gps-preloader[hidden], #cf-geoplugin-gps-preloader.hidden {
+	display: none !important;
+}
+
+#cfgp-gps-address {
+	margin-top: .75rem;
+	padding: .5rem;
+	border: 1px solid #777;
+	color: #1f1f1f;
+	background: #fff;
+}
+
+.cfgp-gps-attribution {
+	display: block;
+	font: normal 400 .875rem Roboto, sans-serif;
+	letter-spacing: normal;
+	white-space: nowrap;
+	color: #5e5e5e;
+}
+
+[data-cfgp-gps-field].cfgp-gps-attributed {
+	padding: .125em .25em;
+	border: 1px solid #777;
+	color: #1f1f1f;
+	background: #fff;
+}
+
+[data-cfgp-gps-field] > .cfgp-gps-attribution {
+	display: inline;
+}

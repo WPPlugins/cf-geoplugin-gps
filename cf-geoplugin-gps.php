@@ -1,21 +1,26 @@
 <?php
 /**
- * @link              http://wpgeocontroller.com/
+ * @link              https://wpgeocontroller.com/
  * @since             1.0.0
  * @package           CF_Geoplugin_GPS
  *
  * @wordpress-plugin
  * Plugin Name:       Geo Controller GPS extension
- * Plugin URI:        http://wpgeocontroller.com/
- * Description:       WordPress GPS module for the Geo Controller Plugin.
- * Version:           2.1.5
+ * Plugin URI:        https://wpgeocontroller.com/
+ * Description:       Improve Geo Controller location with visitor-approved browser coordinates and optional reverse geocoding.
+ * Version:           2.2.0
  * Author:            INFINITUM FORM
  * Author URI:        https://infinitumform.com/
  * License:           GPL-2.0+
- * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain:       cf-geoplugin-gps
  * Domain Path:       /languages
+ * Requires at least: 6.0
+ * Requires PHP:      7.0
+ * Requires Plugins:  cf-geoplugin
  * Network:           true
+ *
+ * Originally developed by Ivijan-Stefan Stipic.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -31,40 +36,18 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
  */
- 
-// If someone try to called this file directly via URL, abort.
-if ( ! defined( 'WPINC' ) ) { die( "Don't mess with us." ); }
-if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-// Globals
-global $cfgp_gps_version;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
-// Main plugin file
-if ( ! defined( 'CFGP_GPS_FILE' ) ) define( 'CFGP_GPS_FILE', __FILE__ );
+if ( defined( 'CFGP_GPS_FILE' ) ) {
+	return;
+}
 
-/*
- * Require plugin general setup
- */
-include_once __DIR__ . DIRECTORY_SEPARATOR . 'constants.php';
+define( 'CFGP_GPS_FILE', __FILE__ );
+require_once __DIR__ . '/constants.php';
+require_once CFGP_GPS_CLASS . '/Requirements.php';
+require_once CFGP_GPS_INC . '/Init.php';
 
-/*
- * Requirements
- */
-include_once CFGP_GPS_CLASS . DIRECTORY_SEPARATOR . 'Requirements.php';
-
-/*
- * Check requiremant
- */
-$CFGP_GPS_Requirements = new CFGP_GPS_Requirements(array('file' => CFGP_GPS_FILE));
-if($CFGP_GPS_Requirements->passes()) :
-	// Initializing class
-	include_once CFGP_GPS_INC . DIRECTORY_SEPARATOR . 'Init.php';
-	// Include dependencies
-	CFGP_GPS_Init::dependencies();
-	// Plugin activation
-	CFGP_GPS_Init::activation();
-	// Plugin deactivation
-	CFGP_GPS_Init::deactivation();
-	// Run plugin
-	CFGP_GPS_Init::run();
-endif;
+CFGP_GPS_Init::run();

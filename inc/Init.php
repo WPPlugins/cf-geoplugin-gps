@@ -1,228 +1,107 @@
 <?php
 /**
- * Initialize settings
+ * Bootstrap the Geo Controller GPS extension.
  *
- * @version       2.0.0
- *
+ * @package CF_Geoplugin_GPS
  */
- 
-if ( ! defined( 'WPINC' ) ) { die( "Don't mess with us." ); }
-if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-if(!class_exists('CFGP_GPS_Init')) : final class CFGP_GPS_Init{
-	
-	private function __construct(){
-		// Do translations
-		add_action('plugins_loaded', array(&$this, 'textdomain'));
-		// Push plugin to be last one
-		if( strpos(CFGP_FILE, WPMU_PLUGIN_DIR) === false ) {
-			add_action('activated_plugin', array(&$this, 'force_plugin_to_be_last_included'));
-		}
-	}
-	
-	/**
-	 * Include this plugin last to we avoid some problems
-	 * @since     2.0.0
-	 */
-	public function force_plugin_to_be_last_included()
-	{
-		$path = str_replace( WP_PLUGIN_DIR . '/', '', CFGP_FILE );
-		if ( $plugins = get_option( 'active_plugins' ) ) {
-			if ( $key = array_search( $path, $plugins ) ) {
-				array_splice( $plugins, $key, 1 );
-				array_push( $plugins, $path );
-				update_option( 'active_plugins', $plugins );
-			}
-		}
-	}
-	
-	/**
-	 * Run dry plugin dependencies
-	 * @since     2.0.0
-	 */
-	public static function dependencies(){
-		// Enqueue Scripts
-		add_action( 'wp_enqueue_scripts', array('CFGP_GPS_Init', 'wp_enqueue_scripts') );
-		// Include file classes
-		$includes = apply_filters('cfgp_gps/init/include_classes', array(
-			CFGP_CLASS . '/Cache.php',					// Memory control class
-			CFGP_CLASS . '/Cache_DB.php',				// DB memory control class
-			CFGP_CLASS . '/Defaults.php',				// Default values, data
-			CFGP_CLASS . '/Utilities.php',				// Utilities
-			CFGP_CLASS . '/Options.php',				// Plugin option class
-			CFGP_CLASS . '/Global.php',					// Global class
-			CFGP_CLASS . '/IP.php',						// IP class
-			CFGP_CLASS . '/License.php',				// License class
-			CFGP_CLASS . '/API.php',					// API class
-		));
-		
-		// Fix path on the Windows
-		if( '\\' === DIRECTORY_SEPARATOR ) {
-			$includes = array_map(function($path){
-				return str_replace('/', DIRECTORY_SEPARATOR, $path);
-			}, $includes);
-		}
-		
-		foreach($includes as $include){
-			if( file_exists($include) ) {
-				include_once $include;
-			}
-		}
-	}
-	
-	/**
-	 * Run plugin actions and filters
-	 * @since     2.0.0
-	 */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+final class CFGP_GPS_Init {
 	public static function run() {
-		$instance = self::instance();
-		// Push new PHP file to main plugin
-		add_filter('cfgp/init/include_classes', function($includes){
-			array_push($includes, CFGP_GPS_CLASS . DIRECTORY_SEPARATOR . 'GPS.php');
-			return $includes;
-		});
-		// Push new Class to main plugin
-		add_filter('cfgp/init/classes', function($classes){
-			array_push($classes, 'CFGP_GPS');
-			return $classes;
-		});
+		// Register defaults before Geo Controller first reads its options, if possible.
+		add_filter( 'cfgp/api/default/fields', array( __CLASS__, 'add_legacy_fields' ) );
+		add_filter( 'cfgp/api/render/response', array( __CLASS__, 'discard_legacy_position' ), 1 );
+		add_filter( 'cfgp/api/results', array( __CLASS__, 'discard_legacy_position' ), 1 );
+		add_filter( 'cfgp/api/return', array( __CLASS__, 'discard_legacy_position' ), 1 );
+		add_filter( 'cfgp/api/return', array( __CLASS__, 'add_legacy_fields' ), 10 );
+		add_filter( 'plugin_locale', array( __CLASS__, 'plugin_locale' ), 10, 2 );
+		foreach ( self::legacy_position_fields() as $field => $fallback ) {
+			add_filter( 'cfgp/api/return/' . $field, static function ( $value, $data, $default ) use ( $fallback ) {
+				return self::is_legacy_position( $data ) ? ( $fallback ?? $default ) : $value;
+			}, 1, 3 );
+		}
+		add_filter( 'cfgp/settings/default', array( __CLASS__, 'settings_defaults' ), 10 );
+		add_action( 'plugins_loaded', array( __CLASS__, 'boot' ), 20 );
+		add_action( 'init', array( __CLASS__, 'textdomain' ), 0 );
+		add_action( 'init', array( __CLASS__, 'remove_legacy_debug' ) );
+		add_action( 'admin_init', array( 'CFGP_GPS_Requirements', 'privacy_policy' ) );
 	}
-	
-	/**
-	 * Load translations
-	 * @since     2.0.0
-	 */
-	public function textdomain() {
-		if ( is_textdomain_loaded( CFGP_GPS_NAME ) ) {
-			return;
-		}
-		
-		// Get locale
-		$locale = get_locale();
-		if( is_user_logged_in() ) {
-			if( $user_locale = get_user_locale( get_current_user_id() ) ) {
-				$locale = $user_locale;
-			}
-		}
-		$locale = apply_filters( 'cfgp_plugin_locale', $locale, CFGP_GPS_NAME );
-		// We need standard file
-		$mofile = sprintf( '%s-%s.mo', CFGP_GPS_NAME, $locale );
-		// Check first inside `/wp-content/languages/plugins`
-		$domain_path = path_join( WP_LANG_DIR, 'plugins' );
-		$loaded = load_textdomain( CFGP_GPS_NAME, path_join( $domain_path, $mofile ) );
-		// Or inside `/wp-content/languages`
-		if ( ! $loaded ) {
-			$loaded = load_textdomain( CFGP_GPS_NAME, path_join( WP_LANG_DIR, $mofile ) );
-		}
-		// Or inside `/wp-content/plugin/cf-geoplugin/languages`
-		if ( ! $loaded ) {
-			$domain_path = CFGP_ROOT . DIRECTORY_SEPARATOR . 'languages';
-			$loaded = load_textdomain( CFGP_GPS_NAME, path_join( $domain_path, $mofile ) );
-			// Or load with only locale without prefix
-			if ( ! $loaded ) {
-				$loaded = load_textdomain( CFGP_GPS_NAME, path_join( $domain_path, "{$locale}.mo" ) );
-			}
-			// Or old fashion way
-			if ( ! $loaded && function_exists('load_plugin_textdomain') ) {
-				load_plugin_textdomain( CFGP_GPS_NAME, false, $domain_path );
-			}
-		}
+
+	private static function legacy_position_fields() {
+		return array_fill_keys( array( 'latitude', 'longitude', 'address', 'country', 'country_code', 'region', 'state', 'district', 'city', 'city_code', 'street', 'street_number' ), null ) + array( 'gps' => 0 );
 	}
-	
-	/**
-	 * Enqueue Scripts
-	 * @since     2.0.0
-	 */
-	public static function wp_enqueue_scripts() {
-		wp_register_script( CFGP_GPS_NAME . '-gps', CFGP_GPS_JS . '/cfgp-gps.js', array( 'jquery' ), CFGP_GPS_VERSION, true );
-		wp_enqueue_script( CFGP_GPS_NAME . '-gps' );
-		wp_localize_script(
-			CFGP_GPS_NAME . '-gps',
-			'CFGEO_GPS',
-			array(
-				'ajax_url'		=> admin_url( 'admin-ajax.php' ),
-				'key'			=> CFGP_Options::get('map_api_key'),
-			//	'language'		=> get_bloginfo('language'),
-				'language'		=> 'en',
-				'label'			=> array(
-					'ZERO_RESULTS'			=> __('There is no results for this search.', 'cf-geoplugin-gps'),
-					'OVER_DAILY_LIMIT'		=> __('Your daily limit is reached. Check your billing settings.', 'cf-geoplugin-gps'),
-					'OVER_QUERY_LIMIT'		=> __('Your account quota is reached.', 'cf-geoplugin-gps'),
-					'REQUEST_DENIED'		=> __('Your request is denied.', 'cf-geoplugin-gps'),
-					'INVALID_REQUEST'		=> __('Your send bad or broken request to you API call.', 'cf-geoplugin-gps'),
-					'DATA_UNKNOWN_ERROR'	=> __('Request could not be processed due to a server error. The request may succeed if you try again.', 'cf-geoplugin-gps'),
-					'PERMISSION_DENIED'		=> __('User denied the request for Geolocation.', 'cf-geoplugin-gps'),
-					'POSITION_UNAVAILABLE'	=> __('Location information is unavailable.', 'cf-geoplugin-gps'),
-					'TIMEOUT'				=> __('The request to get user location timed out.', 'cf-geoplugin-gps'),
-					'UNKNOWN_ERROR'			=> __('An unknown error occurred.', 'cf-geoplugin-gps'),
-					'not_supported'			=> __('Geolocation is not supported by this browser.', 'cf-geoplugin-gps'),
-					'google_geocode'		=> __('Google Geocode: %s', 'cf-geoplugin-gps'),
-				)
-			)
+
+	private static function is_legacy_position( $data ) {
+		return is_array( $data ) && in_array( $data['gps'] ?? null, array( 1, '1', true ), true );
+	}
+
+	public static function discard_legacy_position( $data ) {
+		// The old cache entry has no copy of the overwritten IP fields. Hide them until it expires naturally.
+		return self::is_legacy_position( $data ) ? array_replace( $data, self::legacy_position_fields() ) : $data;
+	}
+
+	public static function add_legacy_fields( $data ) {
+		return is_array( $data ) ? $data + array_fill_keys( array( 'street', 'street_number', 'city_code', 'state', 'accuracy', 'altitude', 'altitude_accuracy' ), null ) : $data;
+	}
+
+	public static function plugin_locale( $locale, $domain ) {
+		return $domain === CFGP_GPS_NAME ? apply_filters( 'cfgp_plugin_locale', $locale, $domain ) : $locale;
+	}
+
+	public static function default_enabled() {
+		// The parent stores network and per-site settings separately.
+		if ( is_multisite() && ! ( defined( 'CFGP_NETWORK_ADMIN' ) && CFGP_NETWORK_ADMIN ) ) {
+			$network = get_site_option( 'cf-geoplugin', array() );
+			return (int) ( $network['enable_gps'] ?? 1 );
+		}
+		return 1;
+	}
+
+	public static function settings_defaults( $settings ) {
+		return $settings + array(
+			'enable_gps' => self::default_enabled(),
+			'enable_gps_preloader' => 0,
+			'gps_preloader_image_src' => '',
+			'gps_google_browser_key' => '',
 		);
 	}
-	
-	/**
-	 * Run script on the plugin activation
-	 * @since     2.0.0
-	 */
-	public static function activation() {
-		return CFGP_Global::register_activation_hook(function(){
-			if ( ! current_user_can( 'activate_plugins' ) ) {
-				return;
-			}
-			// Get global variables
-			global $wpdb;
-			// clear old cache
-			CFGP_U::flush_plugin_cache();
-			// Add activation date
-			if($activation = get_option(CFGP_GPS_NAME . '-activation')) {
-				$activation[] = date('Y-m-d H:i:s');
-				update_option(CFGP_GPS_NAME . '-activation', $activation, false);
-			} else {
-				add_option(CFGP_GPS_NAME . '-activation', array(date('Y-m-d H:i:s')), false);
-			}
-			// Generate unique ID
-			if(!get_option(CFGP_GPS_NAME . '-ID')) {
-				add_option(CFGP_GPS_NAME . '-ID', 'cfgp_'.CFGP_U::generate_token(55).'_'.CFGP_U::generate_token(4), false);
-			}
-		});
-	}
-	
-	/**
-	 * Run script on the plugin deactivation
-	 * @since     2.0.0
-	 */
-	public static function deactivation() {
-		return CFGP_Global::register_deactivation_hook(function(){
-			if ( ! current_user_can( 'activate_plugins' ) ) {
-				return;
-			}
-			
-			if ( is_textdomain_loaded( CFGP_GPS_NAME ) ) {
-				unload_textdomain( CFGP_GPS_NAME );
-			}
-		
-			// Add deactivation date
-			if($deactivation = get_option(CFGP_GPS_NAME . '-deactivation')) {
-				$deactivation[] = date('Y-m-d H:i:s');
-				update_option(CFGP_GPS_NAME . '-deactivation', $deactivation, false);
-			} else {
-				add_option(CFGP_GPS_NAME . '-deactivation', array(date('Y-m-d H:i:s')), false);
-			}
-		});
-	}
-	
-	/* 
-	 * Instance
-	 * @verson    2.0.0
-	 */
-	public static function instance() {
-		$class = self::class;
-		$instance = CFGP_Cache::get($class);
-		if ( !$instance ) {
-			$instance = CFGP_Cache::set($class, new self());
+
+	public static function remove_legacy_debug() {
+		if ( get_option( CFGP_GPS_NAME . '-cleanup' ) !== '1' ) {
+			delete_option( CFGP_GPS_NAME . '-debug' );
+			update_option( CFGP_GPS_NAME . '-cleanup', '1', false );
 		}
-		return $instance;
 	}
-} endif;
+
+	public static function boot() {
+		$requirements = new CFGP_GPS_Requirements();
+		if ( ! $requirements->passes() ) {
+			add_action( 'admin_notices', array( $requirements, 'notice' ) );
+			add_action( 'network_admin_notices', array( $requirements, 'notice' ) );
+			return;
+		}
+
+		require_once CFGP_GPS_CLASS . '/Visitor.php';
+		// Keep the extension's include hook for integrations. The parent loads its own classes.
+		foreach ( (array) apply_filters( 'cfgp_gps/init/include_classes', array( CFGP_GPS_CLASS . '/GPS.php' ) ) as $file ) {
+			if ( is_string( $file ) && is_file( $file ) ) {
+				require_once $file;
+			}
+		}
+		if ( class_exists( 'CFGP_GPS', false ) ) {
+			CFGP_GPS::instance();
+		}
+	}
+
+	public static function textdomain() {
+		load_plugin_textdomain( CFGP_GPS_NAME, false, dirname( plugin_basename( CFGP_GPS_FILE ) ) . '/languages' );
+		// MU loaders can place the same package in a subdirectory of mu-plugins.
+		$mu_root = trailingslashit( wp_normalize_path( WPMU_PLUGIN_DIR ) );
+		if ( 0 === strpos( wp_normalize_path( CFGP_GPS_FILE ), $mu_root ) ) {
+			load_muplugin_textdomain( CFGP_GPS_NAME, dirname( substr( wp_normalize_path( CFGP_GPS_FILE ), strlen( $mu_root ) ) ) . '/languages' );
+		}
+	}
+}

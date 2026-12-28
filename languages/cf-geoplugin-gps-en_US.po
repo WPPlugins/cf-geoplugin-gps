@@ -1,7 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: WordPress Geo Plugin GPS extension\n"
-"POT-Creation-Date: 2022-02-17 08:23+0100\n"
+"Project-Id-Version: Geo Controller GPS extension 2.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cf-geoplugin-"
+"gps/\n"
+"POT-Creation-Date: 2026-12-12 17:58+0100\n"
 "PO-Revision-Date: 2022-02-17 08:23+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -15,166 +17,161 @@ msgstr ""
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
 "X-Poedit-WPHeader: cf-geoplugin-gps.php\n"
 "X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
-"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
-"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-KeywordsList: "
+"__;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 
-#: inc/Init.php:126
-msgid "There is no results for this search."
+#: inc/classes/GPS.php:137 inc/classes/GPS.php:169
+msgid "Disable"
 msgstr ""
 
-#: inc/Init.php:127
-msgid "Your daily limit is reached. Check your billing settings."
+#: inc/classes/GPS.php:139
+msgid "Use the current website-restricted key"
 msgstr ""
 
-#: inc/Init.php:128
-msgid "Your account quota is reached."
+#: inc/classes/GPS.php:147
+msgid "GPS Extension Settings"
 msgstr ""
 
-#: inc/Init.php:129
-msgid "Your request is denied."
+#: inc/classes/GPS.php:151
+msgid "Enable GPS"
 msgstr ""
 
-#: inc/Init.php:130
-msgid "Your send bad or broken request to you API call."
-msgstr ""
-
-#: inc/Init.php:131
+#: inc/classes/GPS.php:152
 msgid ""
-"Request could not be processed due to a server error. The request may "
-"succeed if you try again."
+"Enable device-based location correction to improve the accuracy of GeoAPI "
+"geolocation data."
 msgstr ""
 
-#: inc/Init.php:132
-msgid "User denied the request for Geolocation."
+#: inc/classes/GPS.php:154
+msgid "Yes"
 msgstr ""
 
-#: inc/Init.php:133
-msgid "Location information is unavailable."
+#: inc/classes/GPS.php:154
+msgid "No"
 msgstr ""
 
-#: inc/Init.php:134
-msgid "The request to get user location timed out."
+#: inc/classes/GPS.php:159
+msgid "Google reverse geocoding"
 msgstr ""
 
-#: inc/Init.php:135
-msgid "An unknown error occurred."
+#: inc/classes/GPS.php:160
+msgid ""
+"Save a website-restricted key in the Google Map tab first. Enable billing, "
+"Maps JavaScript API, and Geocoding API before authorizing the key for "
+"browser use. Confirm again after changing the key."
 msgstr ""
 
-#: inc/Init.php:136
-msgid "Geolocation is not supported by this browser."
+#: inc/classes/GPS.php:167
+msgid "Enable GPS preloader"
 msgstr ""
 
-#: inc/Init.php:137
-#, php-format
-msgid "Google Geocode: %s"
+#: inc/classes/GPS.php:169
+msgid "Enable"
 msgstr ""
 
-#: inc/classes/GPS.php:76
-msgid "GPS data missing."
+#: inc/classes/GPS.php:174
+msgid "Preloader image URL"
 msgstr ""
 
-#: inc/classes/GPS.php:90
-msgid "Could not retrieve geo data."
+#: inc/classes/GPS.php:202
+msgid "Device location is unavailable in this browser."
 msgstr ""
 
-#: inc/classes/GPS.php:137
-msgid "No GPS data."
+#: inc/classes/GPS.php:203
+msgid "Location permission is off. You can change it in your browser settings."
 msgstr ""
 
-#: inc/classes/Requirements.php:68
-#, php-format
-msgid "You need first to install %1$s in order to use this %2$s addon."
+#: inc/classes/GPS.php:204
+msgid "Your device could not determine its location. You can try again."
 msgstr ""
 
-#: inc/classes/Requirements.php:78
+#: inc/classes/GPS.php:205
+msgid "Finding your device location timed out. You can try again."
+msgstr ""
+
+#: inc/classes/GPS.php:206
+msgid "Could not update your device location on this site. You can try again."
+msgstr ""
+
+#: inc/classes/GPS.php:207
+msgid "Your device location is active. Google Maps could not find an address."
+msgstr ""
+
+#: inc/classes/GPS.php:220
+msgid ""
+"Share your device coordinates and any available altitude and accuracy with "
+"this site for up to 15 minutes. Your browser will ask for permission."
+msgstr ""
+
+#: inc/classes/GPS.php:221
+msgid "This site is using your device location for this visit."
+msgstr ""
+
+#: inc/classes/GPS.php:223
+msgid ""
+"If you continue, your browser will also send your device coordinates to "
+"Google Maps to find your address."
+msgstr ""
+
+#: inc/classes/GPS.php:224
+msgid "Google Privacy Policy"
+msgstr ""
+
+#: inc/classes/GPS.php:226
+msgid "Use my device location"
+msgstr ""
+
+#: inc/classes/GPS.php:227
+msgid "Stop using device location"
+msgstr ""
+
+#: inc/classes/GPS.php:259
+msgid "Geo Controller GPS Preloader Icon"
+msgstr ""
+
+#: inc/classes/Requirements.php:33
+msgid ""
+"Geo Controller GPS extension requires an active Geo Controller 9.1.0 or "
+"later, WordPress 6.0 or later, and PHP 7.0 or later."
+msgstr ""
+
+#: inc/classes/Requirements.php:43
+msgid ""
+"If you choose to use your device location, your browser asks for location "
+"permission. If you allow it, this site receives your coordinates and "
+"available altitude and accuracy measurements. It keeps them in an encrypted, "
+"same-site browser cookie for up to 15 minutes to improve the location used "
+"for your visit. Your browser may use its own services to determine your "
+"location."
+msgstr ""
+
+#: inc/classes/Requirements.php:44
+msgid ""
+"If the site offers Google reverse geocoding, choosing to use your device "
+"location also authorizes your browser to send latitude and longitude to "
+"Google Maps to find your address. Google also receives network and browser "
+"request information. Address fields are used and kept in memory on the "
+"current page. GeoAPI continues to use IP-based data."
+msgstr ""
+
+#. translators: %1$s: Google Privacy Policy URL. %2$s: Google Maps terms URL.
+#: inc/classes/Requirements.php:47
 #, php-format
 msgid ""
-"You need first to upgrade your %1$s to version %2$s or above in order to use "
-"this %3$s addon."
+"See the <a href=\"%1$s\">Google Privacy Policy</a> and <a "
+"href=\"%2$s\">Google Maps terms</a>. For IP location processing, see the "
+"separate Geo Controller privacy information for this site."
 msgstr ""
 
-#: inc/classes/Requirements.php:87
-#, php-format
-msgid "%1$s need to be activated in order to use this %2$s addon."
+#: inc/classes/Requirements.php:53
+msgid "Geo Controller GPS extension"
 msgstr ""
 
-#: inc/classes/Requirements.php:105
-#, php-format
+#. Plugin description
+#: cf-geoplugin-gps.php:11
 msgid ""
-"The %1$s cannot run on PHP versions older than PHP %2$s. Please contact your "
-"host and ask them to upgrade."
-msgstr ""
-
-#: inc/classes/Requirements.php:121
-#, php-format
-msgid ""
-"The %1$s cannot run on WordPress versions older than %2$s. Please update "
-"your WordPress installation."
-msgstr ""
-
-#: inc/classes/Requirements.php:156
-#, php-format
-msgid "Important upgrade notice for the version %s:"
-msgstr ""
-
-#: inc/classes/Requirements.php:170
-msgid ""
-"NOTE: Before doing the update, it would be a good idea to backup your "
-"WordPress installations and settings."
-msgstr ""
-
-#: inc/classes/Requirements.php:185
-msgid ""
-"This site uses the WordPress Geo Plugin GPS extension (formerly: CF Geo "
-"Plugin GPS extension) to display public visitor information based on the GPS "
-"location that can then be collected or used for various purposes depending "
-"on the settings of the plugin."
-msgstr ""
-
-#: inc/classes/Requirements.php:186
-msgid ""
-"The WordPress Geo Plugin GPS extension allows all CF Geo Plugin users to "
-"locate their visitors using a GPS location. Using this plugin you solve the "
-"biggest problem of locating mobile visitors and correcting their location "
-"errors."
-msgstr ""
-
-#: inc/classes/Requirements.php:187
-#, php-format
-msgid ""
-"This website uses API services, technology and goods from the WordPress Geo "
-"Plugin GPS extension and that part belongs to the <a href=\"%s\" target="
-"\"_blank\">WordPress Geo Plugin Privacy Policy</a>."
-msgstr ""
-
-#: inc/classes/Requirements.php:188
-#, php-format
-msgid ""
-"Also, part of the services, technology and goods come from the Google "
-"Geocode API and that part belongs to the <a href=\"%s\" target=\"_blank"
-"\">Google Privacy Policy</a>"
-msgstr ""
-
-#. Plugin Name of the plugin/theme
-#: inc/classes/Requirements.php:192
-msgid "WordPress Geo Plugin GPS extension"
-msgstr ""
-
-#. Plugin URI of the plugin/theme
-msgid "http://cfgeoplugin.com/"
-msgstr ""
-
-#. Description of the plugin/theme
-msgid "WordPress GPS module for the CF Geo Plugin."
-msgstr ""
-
-#. Author of the plugin/theme
-msgid "INFINITUM FORM"
-msgstr ""
-
-#. Author URI of the plugin/theme
-msgid "https://infinitumform.com/"
+"Improve Geo Controller location with visitor-approved browser coordinates "
+"and optional reverse geocoding."
 msgstr ""

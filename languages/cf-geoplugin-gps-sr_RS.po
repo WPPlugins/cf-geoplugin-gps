@@ -1,7 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: WordPress Geo Plugin GPS extension\n"
-"POT-Creation-Date: 2022-02-17 08:23+0100\n"
+"Project-Id-Version: Geo Controller GPS extension 2.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cf-geoplugin-"
+"gps/\n"
+"POT-Creation-Date: 2026-12-12 17:58+0100\n"
 "PO-Revision-Date: 2022-02-17 08:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -9,197 +11,393 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
-"%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 "X-Generator: Poedit 3.0.1\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
 "X-Poedit-WPHeader: cf-geoplugin-gps.php\n"
 "X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
-"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
-"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-KeywordsList: "
+"__;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 
-#: inc/Init.php:126
-msgid "There is no results for this search."
-msgstr "Нема резултата за ову претрагу."
+#: inc/classes/GPS.php:137 inc/classes/GPS.php:169
+msgid "Disable"
+msgstr "Онемогући"
 
-#: inc/Init.php:127
-msgid "Your daily limit is reached. Check your billing settings."
-msgstr "Ваш дневни лимит је достигнут. Проверите подешавања наплате."
+#: inc/classes/GPS.php:139
+msgid "Use the current website-restricted key"
+msgstr "Користи тренутни кључ ограничен на овај веб-сајт"
 
-#: inc/Init.php:128
-msgid "Your account quota is reached."
-msgstr "Постигнута је квота вашег рачуна."
+#: inc/classes/GPS.php:147
+msgid "GPS Extension Settings"
+msgstr "Подешавања GPS екстензије"
 
-#: inc/Init.php:129
-msgid "Your request is denied."
-msgstr "Ваш захтев је одбијен."
+#: inc/classes/GPS.php:151
+msgid "Enable GPS"
+msgstr "Омогући GPS"
 
-#: inc/Init.php:130
-msgid "Your send bad or broken request to you API call."
-msgstr "Послали сте лош или погрешан захтев према АПИ-ју."
-
-#: inc/Init.php:131
+#: inc/classes/GPS.php:152
 msgid ""
-"Request could not be processed due to a server error. The request may "
-"succeed if you try again."
+"Enable device-based location correction to improve the accuracy of GeoAPI "
+"geolocation data."
+msgstr "Омогућите корекцију локације на основу података уређаја да бисте побољшали тачност GeoAPI геолокације."
+
+#: inc/classes/GPS.php:154
+msgid "Yes"
+msgstr "Да"
+
+#: inc/classes/GPS.php:154
+msgid "No"
+msgstr "Не"
+
+#: inc/classes/GPS.php:159
+msgid "Google reverse geocoding"
+msgstr "Обрнуто геокодирање преко Google-а"
+
+#: inc/classes/GPS.php:160
+msgid ""
+"Save a website-restricted key in the Google Map tab first. Enable billing, "
+"Maps JavaScript API, and Geocoding API before authorizing the key for "
+"browser use. Confirm again after changing the key."
 msgstr ""
-"Захтев није успео да се обради због грешке на серверу. Захтев ће можда "
-"успети ако покушате поново."
+"Прво сачувајте кључ ограничен на веб-сајт на картици Google мапе. Пре "
+"одобравања кључа за коришћење у прегледачу омогућите наплату, Maps "
+"JavaScript API и Geocoding API. Након промене кључа поново потврдите избор."
 
-#: inc/Init.php:132
-msgid "User denied the request for Geolocation."
-msgstr "Корисник је одбио захтев за гео локацију."
+#: inc/classes/GPS.php:167
+msgid "Enable GPS preloader"
+msgstr "Омогући GPS учитавач"
 
-#: inc/Init.php:133
-msgid "Location information is unavailable."
-msgstr "Подаци о локацији нису доступни."
+#: inc/classes/GPS.php:169
+msgid "Enable"
+msgstr "Омогући"
 
-#: inc/Init.php:134
-msgid "The request to get user location timed out."
-msgstr "Захтев да се детектује локација корисника је истекао."
+#: inc/classes/GPS.php:174
+msgid "Preloader image URL"
+msgstr "URL слике учитавача"
 
-#: inc/Init.php:135
-msgid "An unknown error occurred."
-msgstr "Дошло је до непознате грешке."
+#: inc/classes/GPS.php:202
+msgid "Device location is unavailable in this browser."
+msgstr "Локација уређаја није доступна у овом прегледачу."
 
-#: inc/Init.php:136
-msgid "Geolocation is not supported by this browser."
-msgstr "Геолокација није подржана у овом прегледачу."
+#: inc/classes/GPS.php:203
+msgid "Location permission is off. You can change it in your browser settings."
+msgstr ""
+"Дозвола за локацију је искључена. Можете је променити у подешавањима "
+"прегледача."
 
-#: inc/Init.php:137
-#, php-format
-msgid "Google Geocode: %s"
-msgstr "Гугл Геокод: %s"
+#: inc/classes/GPS.php:204
+msgid "Your device could not determine its location. You can try again."
+msgstr "Уређај није могао да одреди своју локацију. Можете покушати поново."
 
-#: inc/classes/GPS.php:76
-msgid "GPS data missing."
-msgstr "Недостају ГПС подаци."
+#: inc/classes/GPS.php:205
+msgid "Finding your device location timed out. You can try again."
+msgstr ""
+"Истекло је време за одређивање локације уређаја. Можете покушати поново."
 
-#: inc/classes/GPS.php:90
-msgid "Could not retrieve geo data."
-msgstr "Није могуће вратити гео податке."
+#: inc/classes/GPS.php:206
+msgid "Could not update your device location on this site. You can try again."
+msgstr ""
+"Ажурирање локације уређаја на овом сајту није успело. Можете покушати поново."
 
-#: inc/classes/GPS.php:137
-msgid "No GPS data."
-msgstr "Нема ГПС података."
+#: inc/classes/GPS.php:207
+msgid "Your device location is active. Google Maps could not find an address."
+msgstr ""
+"Локација вашег уређаја је активна. Google мапе нису могле да пронађу адресу."
 
-#: inc/classes/Requirements.php:68
-#, php-format
-msgid "You need first to install %1$s in order to use this %2$s addon."
-msgstr "Прво морате инсталирати %1$s да бисте користили %2$s."
+#: inc/classes/GPS.php:220
+msgid ""
+"Share your device coordinates and any available altitude and accuracy with "
+"this site for up to 15 minutes. Your browser will ask for permission."
+msgstr ""
+"Поделите координате уређаја и све доступне податке о висини и тачности са "
+"овим сајтом на највише 15 минута. Прегледач ће затражити дозволу."
 
-#: inc/classes/Requirements.php:78
+#: inc/classes/GPS.php:221
+msgid "This site is using your device location for this visit."
+msgstr "Овај сајт користи локацију вашег уређаја током ове посете."
+
+#: inc/classes/GPS.php:223
+msgid ""
+"If you continue, your browser will also send your device coordinates to "
+"Google Maps to find your address."
+msgstr ""
+"Ако наставите, прегледач ће послати координате вашег уређаја и услузи Google "
+"мапе да би пронашао вашу адресу."
+
+#: inc/classes/GPS.php:224
+msgid "Google Privacy Policy"
+msgstr "Google политика приватности"
+
+#: inc/classes/GPS.php:226
+msgid "Use my device location"
+msgstr "Користи локацију мог уређаја"
+
+#: inc/classes/GPS.php:227
+msgid "Stop using device location"
+msgstr "Престани да користиш локацију уређаја"
+
+#: inc/classes/GPS.php:259
+msgid "Geo Controller GPS Preloader Icon"
+msgstr "Икона GPS учитавача за Geo Controller"
+
+#: inc/classes/Requirements.php:33
+msgid ""
+"Geo Controller GPS extension requires an active Geo Controller 9.1.0 or "
+"later, WordPress 6.0 or later, and PHP 7.0 or later."
+msgstr ""
+"Geo Controller GPS extension захтева активан Geo Controller 9.1.0 или "
+"новији, WordPress 6.0 или новији и PHP 7.0 или новији."
+
+#: inc/classes/Requirements.php:43
+msgid ""
+"If you choose to use your device location, your browser asks for location "
+"permission. If you allow it, this site receives your coordinates and "
+"available altitude and accuracy measurements. It keeps them in an encrypted, "
+"same-site browser cookie for up to 15 minutes to improve the location used "
+"for your visit. Your browser may use its own services to determine your "
+"location."
+msgstr ""
+"Ако изаберете да користите локацију уређаја, прегледач ће затражити дозволу. "
+"Ако је одобрите, овај сајт прима координате и доступне податке о висини и "
+"тачности. Чува их до 15 минута у шифрованом колачићу ограниченом на исти "
+"сајт да би прецизније одредио локацију за ову посету. Прегледач може "
+"користити сопствене услуге за одређивање локације."
+
+#: inc/classes/Requirements.php:44
+msgid ""
+"If the site offers Google reverse geocoding, choosing to use your device "
+"location also authorizes your browser to send latitude and longitude to "
+"Google Maps to find your address. Google also receives network and browser "
+"request information. Address fields are used and kept in memory on the "
+"current page. GeoAPI continues to use IP-based data."
+msgstr ""
+"Ако сајт нуди обрнуто геокодирање преко Google-а, избором локације уређаја "
+"одобравате прегледачу да пошаље географску ширину и дужину услузи Google "
+"мапе ради проналажења адресе. Google добија и податке о мрежи и захтеву "
+"прегледача. Поља адресе се користе и задржавају у меморији тренутне "
+"странице. GeoAPI и даље користи податке засноване на IP адреси."
+
+#. translators: %1$s: Google Privacy Policy URL. %2$s: Google Maps terms URL.
+#: inc/classes/Requirements.php:47
 #, php-format
 msgid ""
-"You need first to upgrade your %1$s to version %2$s or above in order to use "
-"this %3$s addon."
+"See the <a href=\"%1$s\">Google Privacy Policy</a> and <a "
+"href=\"%2$s\">Google Maps terms</a>. For IP location processing, see the "
+"separate Geo Controller privacy information for this site."
 msgstr ""
-"Прво морате надоградити свој %1$s на верзију %2$s или новију да бисте "
-"користили %3$s."
+"Погледајте <a href=\"%1$s\">Google политику приватности</a> и <a "
+"href=\"%2$s\">услове коришћења Google мапа</a>. За обраду локације на основу "
+"IP адресе погледајте засебне информације о приватности додатка Geo "
+"Controller за овај сајт."
 
-#: inc/classes/Requirements.php:87
+#: inc/classes/Requirements.php:53
+msgid "Geo Controller GPS extension"
+msgstr "Geo Controller GPS extension"
+
+#. Plugin description
+#: cf-geoplugin-gps.php:11
+msgid ""
+"Improve Geo Controller location with visitor-approved browser coordinates "
+"and optional reverse geocoding."
+msgstr ""
+"Побољшајте геолокацију у Geo Controller-у координатама које посетиоци одобре "
+"у прегледачу и опционим обрнутим геокодирањем."
+
+#~ msgid "Google Maps could not find an address for this location."
+#~ msgstr "Google мапе нису могле да пронађу адресу за ову локацију."
+
+#~ msgid ""
+#~ "To find your address, your browser will send your device coordinates to "
+#~ "Google Maps."
+#~ msgstr ""
+#~ "Да би пронашао вашу адресу, прегледач ће послати координате уређаја "
+#~ "услузи Google мапе."
+
+#~ msgid "Find my address with Google Maps"
+#~ msgstr "Пронађи моју адресу помоћу Google мапа"
+
+#~ msgid ""
+#~ "You can share your device coordinates with this site for up to 15 minutes "
+#~ "to improve your location. Your browser will ask for permission."
+#~ msgstr ""
+#~ "Можете да поделите координате уређаја са овим сајтом на највише 15 минута "
+#~ "ради прецизнијег одређивања локације. Прегледач ће затражити дозволу."
+
+#~ msgid ""
+#~ "If you choose to use your device location, your browser asks for location "
+#~ "permission. If you allow it, this site receives your device coordinates "
+#~ "and keeps them in an encrypted, same-site browser cookie for up to 15 "
+#~ "minutes. The extension uses them to personalize the current visit. Your "
+#~ "browser may use its own services to determine your location."
+#~ msgstr ""
+#~ "Ако изаберете да користите локацију уређаја, прегледач ће затражити "
+#~ "дозволу. Ако је одобрите, сајт прима координате уређаја и чува их до 15 "
+#~ "минута у шифрованом колачићу ограниченом на исти сајт. Екстензија их "
+#~ "користи за прилагођавање тренутне посете. Прегледач може користити "
+#~ "сопствене услуге за одређивање локације."
+
+#~ msgid ""
+#~ "If the site administrator configures Google reverse geocoding and you "
+#~ "request an address, your browser contacts Google Maps and sends the "
+#~ "device coordinates. Google also receives network and browser request "
+#~ "information. The address is used on the current page and is kept in page "
+#~ "memory. The extension does not save the Google address or send GPS data "
+#~ "to GeoAPI."
+#~ msgstr ""
+#~ "Ако администратор подеси обрнуто геокодирање преко Google-а и затражите "
+#~ "адресу, прегледач се повезује са Google мапама и шаље координате уређаја. "
+#~ "Google добија и податке о мрежи и захтеву прегледача. Адреса се користи "
+#~ "на тренутној страници и задржава се у њеној меморији. Екстензија не чува "
+#~ "адресу добијену од Google-а и не шаље GPS податке услузи GeoAPI."
+
+#~ msgid "There is no results for this search."
+#~ msgstr "Нема резултата за ову претрагу."
+
+#~ msgid "Your daily limit is reached. Check your billing settings."
+#~ msgstr "Ваш дневни лимит је достигнут. Проверите подешавања наплате."
+
+#~ msgid "Your account quota is reached."
+#~ msgstr "Постигнута је квота вашег рачуна."
+
+#~ msgid "Your request is denied."
+#~ msgstr "Ваш захтев је одбијен."
+
+#~ msgid "Your send bad or broken request to you API call."
+#~ msgstr "Послали сте лош или погрешан захтев према АПИ-ју."
+
+#~ msgid ""
+#~ "Request could not be processed due to a server error. The request may "
+#~ "succeed if you try again."
+#~ msgstr ""
+#~ "Захтев није успео да се обради због грешке на серверу. Захтев ће можда "
+#~ "успети ако покушате поново."
+
+#~ msgid "User denied the request for Geolocation."
+#~ msgstr "Корисник је одбио захтев за гео локацију."
+
+#~ msgid "Location information is unavailable."
+#~ msgstr "Подаци о локацији нису доступни."
+
+#~ msgid "The request to get user location timed out."
+#~ msgstr "Захтев да се детектује локација корисника је истекао."
+
+#~ msgid "An unknown error occurred."
+#~ msgstr "Дошло је до непознате грешке."
+
+#~ msgid "Geolocation is not supported by this browser."
+#~ msgstr "Геолокација није подржана у овом прегледачу."
+
 #, php-format
-msgid "%1$s need to be activated in order to use this %2$s addon."
-msgstr "Потребно је активирати %1$s да бисте користили %2$s."
+#~ msgid "Google Geocode: %s"
+#~ msgstr "Гугл Геокод: %s"
 
-#: inc/classes/Requirements.php:105
+#~ msgid "GPS data missing."
+#~ msgstr "Недостају ГПС подаци."
+
+#~ msgid "Could not retrieve geo data."
+#~ msgstr "Није могуће вратити гео податке."
+
+#~ msgid "No GPS data."
+#~ msgstr "Нема ГПС података."
+
 #, php-format
-msgid ""
-"The %1$s cannot run on PHP versions older than PHP %2$s. Please contact your "
-"host and ask them to upgrade."
-msgstr ""
-"%1$s не може да се покреће на PHP верзијама старијим од PHP%2$s. Молимо "
-"контактирајте свог сервер администратора и замолите га да изврши надоградњу."
+#~ msgid "You need first to install %1$s in order to use this %2$s addon."
+#~ msgstr "Прво морате инсталирати %1$s да бисте користили %2$s."
 
-#: inc/classes/Requirements.php:121
 #, php-format
-msgid ""
-"The %1$s cannot run on WordPress versions older than %2$s. Please update "
-"your WordPress installation."
-msgstr ""
-"%1$s не може да се покреће за верзије WordPress-а старије од %2$s. "
-"Ажурирајте своју WordPress инсталацију."
+#~ msgid ""
+#~ "You need first to upgrade your %1$s to version %2$s or above in order to "
+#~ "use this %3$s addon."
+#~ msgstr ""
+#~ "Прво морате надоградити свој %1$s на верзију %2$s или новију да бисте "
+#~ "користили %3$s."
 
-#: inc/classes/Requirements.php:156
 #, php-format
-msgid "Important upgrade notice for the version %s:"
-msgstr "Важно обавештење о надоградњи за верзију %s:"
+#~ msgid "%1$s need to be activated in order to use this %2$s addon."
+#~ msgstr "Потребно је активирати %1$s да бисте користили %2$s."
 
-#: inc/classes/Requirements.php:170
-msgid ""
-"NOTE: Before doing the update, it would be a good idea to backup your "
-"WordPress installations and settings."
-msgstr ""
-"НАПОМЕНА: Пре него што извршите ажурирање, било би добро да направите "
-"резервне копије ваших WordPress инсталација и подешавања."
-
-#: inc/classes/Requirements.php:185
-msgid ""
-"This site uses the WordPress Geo Plugin GPS extension (formerly: CF Geo "
-"Plugin GPS extension) to display public visitor information based on the GPS "
-"location that can then be collected or used for various purposes depending "
-"on the settings of the plugin."
-msgstr ""
-"Овај сајт користи ГПС екстензију ВордПресс Гео Плугин (раније: ЦФ Гео Плугин "
-"ГПС екстензија) за приказ информација о јавним посетиоцима на основу ГПС "
-"локације које се затим могу прикупити или користити у различите сврхе у "
-"зависности од подешавања додатка."
-
-#: inc/classes/Requirements.php:186
-msgid ""
-"The WordPress Geo Plugin GPS extension allows all CF Geo Plugin users to "
-"locate their visitors using a GPS location. Using this plugin you solve the "
-"biggest problem of locating mobile visitors and correcting their location "
-"errors."
-msgstr ""
-"ГПС проширење ВордПресс Гео Плугин-а омогућава свим корисницима ЦФ Гео "
-"Плугин-а да лоцирају своје посетиоце користећи ГПС локацију. Коришћењем овог "
-"додатка решавате највећи проблем лоцирања мобилних посетилаца и исправљате "
-"њихове грешке у локацији."
-
-#: inc/classes/Requirements.php:187
 #, php-format
-msgid ""
-"This website uses API services, technology and goods from the WordPress Geo "
-"Plugin GPS extension and that part belongs to the <a href=\"%s\" target="
-"\"_blank\">WordPress Geo Plugin Privacy Policy</a>."
-msgstr ""
-"Ова веб локација користи АПИ услуге, технологију и податке из Вордпресс Гео "
-"Плугин ГПС екстензије и тај део припада <a href=\"%1$s\" target=\"_blank"
-"\">Политици приватности Вордпресс Гео Плугина</a>."
+#~ msgid ""
+#~ "The %1$s cannot run on PHP versions older than PHP %2$s. Please contact "
+#~ "your host and ask them to upgrade."
+#~ msgstr ""
+#~ "%1$s не може да се покреће на PHP верзијама старијим од PHP%2$s. Молимо "
+#~ "контактирајте свог сервер администратора и замолите га да изврши "
+#~ "надоградњу."
 
-#: inc/classes/Requirements.php:188
 #, php-format
-msgid ""
-"Also, part of the services, technology and goods come from the Google "
-"Geocode API and that part belongs to the <a href=\"%s\" target=\"_blank"
-"\">Google Privacy Policy</a>"
-msgstr ""
-"Такође, део услуга, технологије и података долази из Гугл Геокод АПИ-ја и "
-"тај део припада <a href=\"%s\" target=\"_blank\">Гугл политици приватности</"
-"a>"
+#~ msgid ""
+#~ "The %1$s cannot run on WordPress versions older than %2$s. Please update "
+#~ "your WordPress installation."
+#~ msgstr ""
+#~ "%1$s не може да се покреће за верзије WordPress-а старије од %2$s. "
+#~ "Ажурирајте своју WordPress инсталацију."
 
-#. Plugin Name of the plugin/theme
-#: inc/classes/Requirements.php:192
-msgid "WordPress Geo Plugin GPS extension"
-msgstr "Вордпрес Гео Плугин ГПС екстензија"
+#, php-format
+#~ msgid "Important upgrade notice for the version %s:"
+#~ msgstr "Важно обавештење о надоградњи за верзију %s:"
 
-#. Plugin URI of the plugin/theme
-msgid "http://cfgeoplugin.com/"
-msgstr "http://cfgeoplugin.com/"
+#~ msgid ""
+#~ "NOTE: Before doing the update, it would be a good idea to backup your "
+#~ "WordPress installations and settings."
+#~ msgstr ""
+#~ "НАПОМЕНА: Пре него што извршите ажурирање, било би добро да направите "
+#~ "резервне копије ваших WordPress инсталација и подешавања."
 
-#. Description of the plugin/theme
-msgid "WordPress GPS module for the CF Geo Plugin."
-msgstr "Вордпрес ГПС модул за CF GeoPlugin."
+#~ msgid ""
+#~ "This site uses the WordPress Geo Plugin GPS extension (formerly: CF Geo "
+#~ "Plugin GPS extension) to display public visitor information based on the "
+#~ "GPS location that can then be collected or used for various purposes "
+#~ "depending on the settings of the plugin."
+#~ msgstr ""
+#~ "Овај сајт користи ГПС екстензију ВордПресс Гео Плугин (раније: ЦФ Гео "
+#~ "Плугин ГПС екстензија) за приказ информација о јавним посетиоцима на "
+#~ "основу ГПС локације које се затим могу прикупити или користити у "
+#~ "различите сврхе у зависности од подешавања додатка."
 
-#. Author of the plugin/theme
-msgid "INFINITUM FORM"
-msgstr "INFINITUM FORM"
+#~ msgid ""
+#~ "The WordPress Geo Plugin GPS extension allows all CF Geo Plugin users to "
+#~ "locate their visitors using a GPS location. Using this plugin you solve "
+#~ "the biggest problem of locating mobile visitors and correcting their "
+#~ "location errors."
+#~ msgstr ""
+#~ "ГПС проширење ВордПресс Гео Плугин-а омогућава свим корисницима ЦФ Гео "
+#~ "Плугин-а да лоцирају своје посетиоце користећи ГПС локацију. Коришћењем "
+#~ "овог додатка решавате највећи проблем лоцирања мобилних посетилаца и "
+#~ "исправљате њихове грешке у локацији."
 
-#. Author URI of the plugin/theme
-msgid "https://infinitumform.com/"
-msgstr "https://infinitumform.com/"
+#, php-format
+#~ msgid ""
+#~ "This website uses API services, technology and goods from the WordPress "
+#~ "Geo Plugin GPS extension and that part belongs to the <a href=\"%s\" "
+#~ "target=\"_blank\">WordPress Geo Plugin Privacy Policy</a>."
+#~ msgstr ""
+#~ "Ова веб локација користи АПИ услуге, технологију и податке из Вордпресс "
+#~ "Гео Плугин ГПС екстензије и тај део припада <a href=\"%1$s\" "
+#~ "target=\"_blank\">Политици приватности Вордпресс Гео Плугина</a>."
+
+#, php-format
+#~ msgid ""
+#~ "Also, part of the services, technology and goods come from the Google "
+#~ "Geocode API and that part belongs to the <a href=\"%s\" "
+#~ "target=\"_blank\">Google Privacy Policy</a>"
+#~ msgstr ""
+#~ "Такође, део услуга, технологије и података долази из Гугл Геокод АПИ-ја и "
+#~ "тај део припада <a href=\"%s\" target=\"_blank\">Гугл политици "
+#~ "приватности</a>"
+
+#~ msgid "WordPress Geo Plugin GPS extension"
+#~ msgstr "Вордпрес Гео Плугин ГПС екстензија"
+
+#~ msgid "WordPress GPS module for the CF Geo Plugin."
+#~ msgstr "Вордпрес ГПС модул за CF GeoPlugin."
+
+#~ msgid "INFINITUM FORM"
+#~ msgstr "INFINITUM FORM"
+
+#~ msgid "https://infinitumform.com/"
+#~ msgstr "https://infinitumform.com/"
